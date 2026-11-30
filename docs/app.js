@@ -148,8 +148,8 @@
         const anchor = sel === 0 ? "start" : sel === 11 ? "end" : "middle";
         const lx = sel === 0 ? x(sel) - bw / 2 : sel === 11 ? x(sel) + bw / 2 : x(sel);
         const onV = data[sel].onTime, cV = data[sel].cancel;
-        if (ok(onV)) s += `<text class="lbl" x="${lx}" y="${yOn(onV) - 12}" text-anchor="${anchor}">${pct(onV, 0)} on time${sel === worst[0] ? " (lowest)" : ""}</text>`;
-        if (ok(cV)) s += `<text class="lbl" x="${lx}" y="${yC(cV) - 7}" text-anchor="${anchor}">${pct(cV)} cancelled${sel === maxIdx ? " (highest)" : ""}</text>`;
+        if (ok(onV)) s += `<text class="lbl" x="${lx}" y="${yOn(onV) - 12}" text-anchor="${anchor}">${pct(onV, 0)}${sel === worst[0] ? " (lowest)" : ""}</text>`;
+        if (ok(cV)) s += `<text class="lbl" x="${lx}" y="${yC(cV) - 7}" text-anchor="${anchor}">${pct(cV)}${sel === maxIdx ? " (highest)" : ""}</text>`;
       }
       const step = narrow ? 2 : 1;
       data.forEach((d, i) => {
