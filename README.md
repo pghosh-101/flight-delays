@@ -51,6 +51,12 @@ flowchart LR
 6. **Power BI**: the star schema with relationships (including a role-playing airport dimension for origin and destination), DAX measures and a dark custom theme.
 7. **Web** (`scripts/export_web_data.py` → `docs/`): 7 million rows can't go to a browser, so SQL pre-summarizes them into counts by airline × airport × month (plus hour and weekday). Because the files hold counts rather than percentages, the site recalculates every KPI for any filter combination, using the same definitions as SQL.
 
+### Power BI report
+
+The Operations overview in Power BI: headline KPIs, month, airline and airport slicers, and a combined chart of cancellation rate (columns) and on-time % (line) by month.
+
+![Power BI report: Operations overview](images/powerbi-overview.png)
+
 ### KPI definitions
 
 - **On-time %**: flights arriving less than 15 minutes late ÷ flights that operated (not cancelled or diverted). This is the industry standard threshold.
