@@ -128,9 +128,12 @@
       const line = valid.map(([i, v]) => `${x(i).toFixed(1)},${yOn(v).toFixed(1)}`).join(" ");
       if (line) s += `<polyline points="${line}" fill="none" stroke="var(--good)" stroke-width="2.5" stroke-linejoin="round"/>`;
       valid.forEach(([i, v]) => { s += `<circle cx="${x(i)}" cy="${yOn(v)}" r="${i === sel ? 6 : 3}" fill="${i === sel ? "var(--warn)" : "var(--good)"}"/>`; });
-      const onIdx = sel >= 0 ? sel : worst[0];
-      const onV = data[onIdx] && data[onIdx].onTime;
-      if (ok(onV)) s += `<text class="lbl" x="${x(onIdx)}" y="${yOn(onV) + 22}" text-anchor="middle">${pct(onV, 0)}</text>`;
+      // Value labels only appear for the selected month; "(lowest)" / "(highest)" marks the year's extremes.
+      // Keep labels on the first and last months inside the plot instead of running into the axis.
+      const lx = i => (i === 0 ? x(i) - bw / 2 : i === 11 ? x(i) + bw / 2 : x(i));
+      const anchor = i => (i === 0 ? "start" : i === 11 ? "end" : "middle");
+      const onV = sel >= 0 ? data[sel].onTime : NaN;
+      if (ok(onV)) s += `<text class="lbl" x="${lx(sel)}" y="${yOn(onV) + 22}" text-anchor="${anchor(sel)}">${pct(onV, 0)}${sel === worst[0] ? " (lowest)" : ""}</text>`;
       [0, cTop].forEach(g => {
         s += `<line x1="${L}" x2="${W - R}" y1="${yC(g)}" y2="${yC(g)}" stroke="var(--line)"/>`;
         s += `<text x="${L - 8}" y="${yC(g) + 4}" text-anchor="end">${Math.round(g * 100)}%</text>`;
@@ -141,9 +144,8 @@
         const op = i === sel ? 1 : (sel >= 0 ? 0.35 : 0.6);
         s += `<rect x="${x(i) - bw / 2}" y="${yC(d.cancel)}" width="${bw}" height="${Math.max(1, y0 - yC(d.cancel))}" rx="2" fill="${fill}" opacity="${op}"/>`;
       });
-      const cIdx = sel >= 0 ? sel : maxIdx;
-      const cV = data[cIdx] && data[cIdx].cancel;
-      if (ok(cV)) s += `<text class="lbl" x="${x(cIdx)}" y="${yC(cV) - 7}" text-anchor="middle">${pct(cV)}</text>`;
+      const cV = sel >= 0 ? data[sel].cancel : NaN;
+      if (ok(cV)) s += `<text class="lbl" x="${lx(sel)}" y="${yC(cV) - 7}" text-anchor="${anchor(sel)}">${pct(cV)}${sel === maxIdx ? " (highest)" : ""}</text>`;
       const step = W < 520 ? 2 : 1;
       data.forEach((d, i) => {
         if (i % step === 0 || i === sel) s += `<text x="${x(i)}" y="${H - 4}" text-anchor="middle"${i === sel ? ' style="fill:var(--ink);font-weight:600"' : ""}>${MON[i]}</text>`;
