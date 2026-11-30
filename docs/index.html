@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>US Flight Delays 2025</title>
+<meta name="description" content="Where US flight delays come from, and which airlines, airports and times are most reliable. Built on 7 million 2025 flights from US DOT data.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-view="ops">
+
+<header class="top">
+  <div class="brand">
+    <span class="logo" aria-hidden="true"></span>
+    <span>US Flight Delays <span class="mono">2025</span></span>
+  </div>
+  <div class="toggle" role="tablist" aria-label="Choose a view">
+    <button type="button" role="tab" id="tab-ops" data-view="ops">Operations</button>
+    <button type="button" role="tab" id="tab-traveler" data-view="traveler">Traveler</button>
+  </div>
+</header>
+
+<div id="status" class="status">Loading 7 million flights' worth of summaries…</div>
+
+<!-- Operations view: dark, sidebar -->
+<div id="ops" class="ops" hidden>
+  <aside class="side">
+    <nav class="nav" aria-label="Operations pages">
+      <button type="button" data-page="overview">Overview</button>
+      <button type="button" data-page="causes">Root causes</button>
+      <button type="button" data-page="time">Time of day</button>
+      <button type="button" data-page="airlines">Airlines</button>
+      <button type="button" data-page="airports">Airports</button>
+    </nav>
+    <div class="filters">
+      <label for="f-month">Month</label>
+      <select id="f-month"></select>
+      <label for="f-carrier">Airline</label>
+      <select id="f-carrier"></select>
+      <label for="f-airport">Origin airport</label>
+      <input id="f-airport" list="airport-list" placeholder="All airports" autocomplete="off">
+      <button type="button" id="f-reset" class="reset">Clear filters</button>
+    </div>
+  </aside>
+  <main id="ops-main" class="ops-main"></main>
+</div>
+
+<!-- Traveler view: light, scrolling story -->
+<div id="traveler" class="trav" hidden>
+  <section class="hero">
+    <div class="wrap">
+      <h1>Will your flight be on time?</h1>
+      <p class="sub">What 7 million US flights from 2025 say about the airline, airport and time you pick.</p>
+      <div class="pickers">
+        <div>
+          <label for="t-airport">Flying from</label>
+          <input id="t-airport" list="airport-list" placeholder="Type a city or airport code" autocomplete="off">
+        </div>
+        <div>
+          <label for="t-month">Month</label>
+          <select id="t-month"></select>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div id="trav-main" class="wrap"></div>
+</div>
+
+<datalist id="airport-list"></datalist>
+
+<footer class="foot">
+  <p>Data: US DOT Bureau of Transportation Statistics, Reporting Carrier On-Time Performance, January–December 2025.
+  On time means arriving less than 15 minutes late. Built with Python, SQL Server and Power BI.
+  <a href="https://github.com/pghosh-101/flight-delays">How it was built</a></p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

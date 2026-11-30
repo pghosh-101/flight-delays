@@ -1,0 +1,9 @@
+# Python
+__pycache__/
+*.pyc
+
+# Raw monthly CSVs are large and re-downloadable with scripts/download_flights.py
+data/raw/
+
+# Power BI files are too large for GitHub; share screenshots instead
+*.pbix
