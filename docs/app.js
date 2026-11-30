@@ -104,56 +104,61 @@
   const ro = new ResizeObserver(entries => entries.forEach(e => e.target._draw && e.target._draw()));
   function mount(el, draw) { el._draw = () => draw(el.clientWidth, el.clientHeight); el._draw(); ro.observe(el); }
 
-  // Two stacked panels sharing a month axis: on-time line (top) and cancellation columns (bottom).
+  // One plot, two y-axes: on-time % line on the left axis (50-100%), cancellation-rate
+  // columns on the right axis (0% to a round maximum). Both share the same five gridlines.
   // The selected month (from the filter, or a click on the chart) is highlighted in amber.
   function monthChart(el, data, { selected = 0, onPick } = {}) {
     mount(el, (W, H) => {
-      const L = 46, R = 12, T = 14, gap = 36, B = 24;
-      const plotH = H - T - gap - B, topH = plotH * 0.6, botH = plotH * 0.4;
+      const narrow = W < 520;
+      const L = 46, R = narrow ? 40 : 46, T = 30, B = 24;
+      const PH = H - T - B;
       const cw = (W - L - R) / 12, x = i => L + (i + 0.5) * cw, bw = Math.max(4, cw * 0.5);
-      const yOn = v => T + topH - (v - 0.5) / 0.5 * topH;            // 50%..100%
+      const yOn = v => T + PH - (v - 0.5) / 0.5 * PH;               // left axis: 50%..100%
       const rawMax = Math.max(0, ...data.map(d => (ok(d.cancel) ? d.cancel : 0)));
-      const cTop = Math.max(0.01, Math.ceil(rawMax * 100 + 0.2) / 100);  // round tick just above the tallest bar
-      const y0 = T + topH + gap + botH, yC = v => y0 - v / cTop * botH;
+      const rTop = Math.max(0.05, Math.ceil(rawMax * 2 / 0.05) * 0.05); // right axis: bars use at most half the height
+      const yC = v => T + PH - v / rTop * PH;
       const sel = selected ? selected - 1 : -1;
       const valid = data.map((d, i) => [i, d.onTime]).filter(p => ok(p[1]));
       const worst = valid.reduce((a, b) => (b[1] < a[1] ? b : a), valid[0] || [0, NaN]);
       const maxIdx = data.reduce((a, d, i) => (ok(d.cancel) && d.cancel > (data[a].cancel || 0) ? i : a), 0);
       let s = "";
-      if (sel >= 0) s += `<rect x="${L + sel * cw}" y="${T - 8}" width="${cw}" height="${y0 - T + 14}" rx="6" fill="var(--surf2)"/>`;
-      [0.5, 0.75, 1].forEach(g => {
-        s += `<line x1="${L}" x2="${W - R}" y1="${yOn(g)}" y2="${yOn(g)}" stroke="var(--line)"/>`;
-        s += `<text x="${L - 8}" y="${yOn(g) + 4}" text-anchor="end">${g * 100}%</text>`;
-      });
-      const line = valid.map(([i, v]) => `${x(i).toFixed(1)},${yOn(v).toFixed(1)}`).join(" ");
-      if (line) s += `<polyline points="${line}" fill="none" stroke="var(--good)" stroke-width="2.5" stroke-linejoin="round"/>`;
-      valid.forEach(([i, v]) => { s += `<circle cx="${x(i)}" cy="${yOn(v)}" r="${i === sel ? 6 : 3}" fill="${i === sel ? "var(--warn)" : "var(--good)"}"/>`; });
-      // Value labels only appear for the selected month; "(lowest)" / "(highest)" marks the year's extremes.
-      // Keep labels on the first and last months inside the plot instead of running into the axis.
-      const lx = i => (i === 0 ? x(i) - bw / 2 : i === 11 ? x(i) + bw / 2 : x(i));
-      const anchor = i => (i === 0 ? "start" : i === 11 ? "end" : "middle");
-      const onV = sel >= 0 ? data[sel].onTime : NaN;
-      if (ok(onV)) s += `<text class="lbl" x="${lx(sel)}" y="${yOn(onV) + 22}" text-anchor="${anchor(sel)}">${pct(onV, 0)}${sel === worst[0] ? " (lowest)" : ""}</text>`;
-      [0, cTop].forEach(g => {
-        s += `<line x1="${L}" x2="${W - R}" y1="${yC(g)}" y2="${yC(g)}" stroke="var(--line)"/>`;
-        s += `<text x="${L - 8}" y="${yC(g) + 4}" text-anchor="end">${Math.round(g * 100)}%</text>`;
-      });
+      if (sel >= 0) s += `<rect x="${L + sel * cw}" y="${T - 6}" width="${cw}" height="${PH + 12}" rx="6" fill="var(--surf2)"/>`;
+      // Shared gridlines, labelled on both sides
+      for (let k = 0; k <= 5; k++) {
+        const gy = T + PH - k / 5 * PH;
+        s += `<line x1="${L}" x2="${W - R}" y1="${gy}" y2="${gy}" stroke="var(--line)"/>`;
+        s += `<text x="${L - 8}" y="${gy + 4}" text-anchor="end" style="fill:var(--good)">${50 + k * 10}%</text>`;
+        s += `<text x="${W - R + 8}" y="${gy + 4}" text-anchor="start">${+(rTop * k / 5 * 100).toFixed(1)}%</text>`;
+      }
+      s += `<text x="2" y="${T - 14}" text-anchor="start" style="fill:var(--good)">On time</text>`;
+      s += `<text x="${W - 2}" y="${T - 14}" text-anchor="end">Cancelled</text>`;
+      // Cancellation columns (behind the line)
       data.forEach((d, i) => {
         if (!ok(d.cancel)) return;
         const fill = i === sel ? "var(--warn)" : "var(--mut)";
-        const op = i === sel ? 1 : (sel >= 0 ? 0.35 : 0.6);
-        s += `<rect x="${x(i) - bw / 2}" y="${yC(d.cancel)}" width="${bw}" height="${Math.max(1, y0 - yC(d.cancel))}" rx="2" fill="${fill}" opacity="${op}"/>`;
+        const op = i === sel ? 1 : (sel >= 0 ? 0.3 : 0.5);
+        s += `<rect x="${x(i) - bw / 2}" y="${yC(d.cancel)}" width="${bw}" height="${Math.max(1, T + PH - yC(d.cancel))}" rx="2" fill="${fill}" opacity="${op}"/>`;
       });
-      const cV = sel >= 0 ? data[sel].cancel : NaN;
-      if (ok(cV)) s += `<text class="lbl" x="${lx(sel)}" y="${yC(cV) - 7}" text-anchor="${anchor(sel)}">${pct(cV)}${sel === maxIdx ? " (highest)" : ""}</text>`;
-      const step = W < 520 ? 2 : 1;
+      // On-time line
+      const line = valid.map(([i, v]) => `${x(i).toFixed(1)},${yOn(v).toFixed(1)}`).join(" ");
+      if (line) s += `<polyline points="${line}" fill="none" stroke="var(--good)" stroke-width="2.5" stroke-linejoin="round"/>`;
+      valid.forEach(([i, v]) => { s += `<circle cx="${x(i)}" cy="${yOn(v)}" r="${i === sel ? 6 : 3}" fill="${i === sel ? "var(--warn)" : "var(--good)"}"/>`; });
+      // Value labels only for the selected month; "(lowest)" / "(highest)" marks the year's extremes.
+      if (sel >= 0) {
+        const anchor = sel === 0 ? "start" : sel === 11 ? "end" : "middle";
+        const lx = sel === 0 ? x(sel) - bw / 2 : sel === 11 ? x(sel) + bw / 2 : x(sel);
+        const onV = data[sel].onTime, cV = data[sel].cancel;
+        if (ok(onV)) s += `<text class="lbl" x="${lx}" y="${yOn(onV) - 12}" text-anchor="${anchor}">${pct(onV, 0)} on time${sel === worst[0] ? " (lowest)" : ""}</text>`;
+        if (ok(cV)) s += `<text class="lbl" x="${lx}" y="${yC(cV) - 7}" text-anchor="${anchor}">${pct(cV)} cancelled${sel === maxIdx ? " (highest)" : ""}</text>`;
+      }
+      const step = narrow ? 2 : 1;
       data.forEach((d, i) => {
         if (i % step === 0 || i === sel) s += `<text x="${x(i)}" y="${H - 4}" text-anchor="middle"${i === sel ? ' style="fill:var(--ink);font-weight:600"' : ""}>${MON[i]}</text>`;
       });
       data.forEach((d, i) => {
         s += `<rect class="hit" data-i="${i}" x="${L + i * cw}" y="0" width="${cw}" height="${H}" fill="transparent" style="cursor:${onPick ? "pointer" : "default"}"><title>${MONTHS[i]}: ${pct(d.onTime)} on time, ${pct(d.cancel)} cancelled</title></rect>`;
       });
-      el.innerHTML = `<svg role="img" aria-label="On-time percentage and cancellation rate by month">${s}</svg>`;
+      el.innerHTML = `<svg role="img" aria-label="On-time percentage (left axis) and cancellation rate (right axis) by month">${s}</svg>`;
       if (onPick) el.querySelectorAll(".hit").forEach(r => r.addEventListener("click", () => onPick(+r.dataset.i + 1)));
     });
   }
@@ -247,7 +252,7 @@
         <div class="panel">
           <h2>Cancellations peak in winter, delays peak in summer</h2>
           <p class="note">Click a month, or pick one in the Month filter, to highlight it. Click it again to show the whole year.</p>
-          <div class="legend"><span><i class="lg-line"></i>On-time % (top)</span><span><i class="lg-bar"></i>Cancellation rate (bottom)</span><span><i class="lg-sel"></i>Selected month</span></div>
+          <div class="legend"><span><i class="lg-line"></i>On-time % (left axis)</span><span><i class="lg-bar"></i>Cancellation rate (right axis)</span><span><i class="lg-sel"></i>Selected month</span></div>
           <div class="fig" id="c-month"></div>
         </div>
         <div class="target"><b>Where to target:</b> ${[5, 6, 7].includes(worst[0])
