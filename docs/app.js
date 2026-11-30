@@ -143,13 +143,13 @@
       const line = valid.map(([i, v]) => `${x(i).toFixed(1)},${yOn(v).toFixed(1)}`).join(" ");
       if (line) s += `<polyline points="${line}" fill="none" stroke="var(--good)" stroke-width="2.5" stroke-linejoin="round"/>`;
       valid.forEach(([i, v]) => { s += `<circle cx="${x(i)}" cy="${yOn(v)}" r="${i === sel ? 6 : 3}" fill="${i === sel ? "var(--warn)" : "var(--good)"}"/>`; });
-      // Value labels only for the selected month; "(lowest)" / "(highest)" marks the year's extremes.
+      // Value labels only for the selected month.
       if (sel >= 0) {
         const anchor = sel === 0 ? "start" : sel === 11 ? "end" : "middle";
         const lx = sel === 0 ? x(sel) - bw / 2 : sel === 11 ? x(sel) + bw / 2 : x(sel);
         const onV = data[sel].onTime, cV = data[sel].cancel;
-        if (ok(onV)) s += `<text class="lbl" x="${lx}" y="${yOn(onV) - 12}" text-anchor="${anchor}">${pct(onV, 0)}${sel === worst[0] ? " (lowest)" : ""}</text>`;
-        if (ok(cV)) s += `<text class="lbl" x="${lx}" y="${yC(cV) - 7}" text-anchor="${anchor}">${pct(cV)}${sel === maxIdx ? " (highest)" : ""}</text>`;
+        if (ok(onV)) s += `<text class="lbl" x="${lx}" y="${yOn(onV) - 12}" text-anchor="${anchor}">${pct(onV, 0)}</text>`;
+        if (ok(cV)) s += `<text class="lbl" x="${lx}" y="${yC(cV) - 7}" text-anchor="${anchor}">${pct(cV)}</text>`;
       }
       const step = narrow ? 2 : 1;
       data.forEach((d, i) => {
