@@ -244,7 +244,7 @@
         <h1>${esc(head)}</h1>
         <p class="scope">${esc(scopeText(f))}</p>
         <div class="kpis">
-          <div class="kpi"><b>${big(m.flights)}</b><span>Scheduled flights</span></div>
+          <div class="kpi"><b>${big(m.flights)}</b><span>Domestic flights, 14 reporting airlines</span></div>
           <div class="kpi"><b style="color:var(--good)">${pct(m.onTime)}</b><span>Arrived on time</span></div>
           <div class="kpi"><b style="color:var(--bad)">${pct(m.cancel)}</b><span>Cancelled</span></div>
           <div class="kpi"><b style="color:var(--warn)">${mins(m.avgLate)}</b><span>Average delay when late</span></div>
@@ -465,7 +465,7 @@
     } else {
       report = `
         <div class="stats">
-          <div><b>${pct(nat.onTime)}</b><span>of US flights arrive on time</span></div>
+          <div><b>${pct(nat.onTime)}</b><span>of US domestic flights arrive on time</span></div>
           <div><b>${pct(nat.cancel)}</b><span>are cancelled</span></div>
           <div><b>${big(nat.flights)}</b><span>flights</span></div>
         </div>

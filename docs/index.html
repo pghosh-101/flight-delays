@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>US Flight Delays 2025</title>
-<meta name="description" content="Where US flight delays come from, and which airlines, airports and times are most reliable. Built on 7 million 2025 flights from US DOT data.">
+<meta name="description" content="Where US flight delays come from, and which airlines, airports and times are most reliable. Built on 7 million 2025 US domestic flights by the 14 airlines that report on-time data to the US DOT.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
@@ -22,7 +22,7 @@
   </div>
 </header>
 
-<div id="status" class="status">Loading 7 million flights' worth of summaries…</div>
+<div id="status" class="status">Loading summaries of 7 million domestic flights…</div>
 
 <!-- Operations view: dark, sidebar -->
 <div id="ops" class="ops" hidden>
@@ -52,7 +52,7 @@
   <section class="hero">
     <div class="wrap">
       <h1>Will your flight be on time?</h1>
-      <p class="sub">What 7 million US flights from 2025 say about the airline, airport and time you pick.</p>
+      <p class="sub">What 7 million US domestic flights from 2025 say about the airline, airport and time you pick.</p>
       <div class="pickers">
         <div>
           <label for="t-airport">Flying from</label>
@@ -72,7 +72,7 @@
 
 <footer class="foot">
   <p>Data: US DOT Bureau of Transportation Statistics, Reporting Carrier On-Time Performance, January–December 2025.
-  On time means arriving less than 15 minutes late. Built with Python, SQL Server and Power BI.
+  Covers domestic flights by the 14 airlines required to report on-time data; international flights and smaller airlines are not included. On time means arriving less than 15 minutes late. Built with Python, SQL Server and Power BI.
   <a href="https://github.com/pghosh-101/flight-delays">How it was built</a></p>
 </footer>
 

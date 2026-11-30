@@ -1,6 +1,6 @@
 # US Flight Delays 2025
 
-An end-to-end analytics project on **7 million US domestic flights** (US DOT Bureau of Transportation Statistics, 2025):
+An end-to-end analytics project on **7 million US domestic flights** flown by the 14 airlines that report on-time data to the US DOT (Bureau of Transportation Statistics, 2025; international flights and smaller airlines are not included):
 Python extraction → SQL Server cleaning and star-schema modeling → KPI views → Power BI → a public web dashboard
 with an **Operations** view (where performance is lost) and a **Traveler** view (which airline, airport and time to book).
 
