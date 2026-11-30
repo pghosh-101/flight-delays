@@ -1,0 +1,2114 @@
+[
+{
+"airport_code": "ABE",
+"airport_name": "Lehigh Valley International",
+"city_state": "Allentown/Bethlehem/Easton, PA",
+"state": "PA"
+},
+{
+"airport_code": "ABI",
+"airport_name": "Abilene Regional",
+"city_state": "Abilene, TX",
+"state": "TX"
+},
+{
+"airport_code": "ABQ",
+"airport_name": "Albuquerque International Sunport",
+"city_state": "Albuquerque, NM",
+"state": "NM"
+},
+{
+"airport_code": "ABR",
+"airport_name": "Aberdeen Regional",
+"city_state": "Aberdeen, SD",
+"state": "SD"
+},
+{
+"airport_code": "ABY",
+"airport_name": "Southwest Georgia Regional",
+"city_state": "Albany, GA",
+"state": "GA"
+},
+{
+"airport_code": "ACK",
+"airport_name": "Nantucket Memorial",
+"city_state": "Nantucket, MA",
+"state": "MA"
+},
+{
+"airport_code": "ACT",
+"airport_name": "Waco Regional",
+"city_state": "Waco, TX",
+"state": "TX"
+},
+{
+"airport_code": "ACV",
+"airport_name": "California Redwood Coast Humboldt County",
+"city_state": "Arcata/Eureka, CA",
+"state": "CA"
+},
+{
+"airport_code": "ACY",
+"airport_name": "Atlantic City International",
+"city_state": "Atlantic City, NJ",
+"state": "NJ"
+},
+{
+"airport_code": "ADK",
+"airport_name": "Adak",
+"city_state": "Adak Island, AK",
+"state": "AK"
+},
+{
+"airport_code": "ADQ",
+"airport_name": "Kodiak Airport",
+"city_state": "Kodiak, AK",
+"state": "AK"
+},
+{
+"airport_code": "AEX",
+"airport_name": "Alexandria International",
+"city_state": "Alexandria, LA",
+"state": "LA"
+},
+{
+"airport_code": "AGS",
+"airport_name": "Augusta Regional at Bush Field",
+"city_state": "Augusta, GA",
+"state": "GA"
+},
+{
+"airport_code": "AKN",
+"airport_name": "King Salmon Airport",
+"city_state": "King Salmon, AK",
+"state": "AK"
+},
+{
+"airport_code": "ALB",
+"airport_name": "Albany International",
+"city_state": "Albany, NY",
+"state": "NY"
+},
+{
+"airport_code": "ALO",
+"airport_name": "Waterloo Regional",
+"city_state": "Waterloo, IA",
+"state": "IA"
+},
+{
+"airport_code": "AMA",
+"airport_name": "Rick Husband Amarillo International",
+"city_state": "Amarillo, TX",
+"state": "TX"
+},
+{
+"airport_code": "ANC",
+"airport_name": "Ted Stevens Anchorage International",
+"city_state": "Anchorage, AK",
+"state": "AK"
+},
+{
+"airport_code": "APN",
+"airport_name": "Alpena County Regional",
+"city_state": "Alpena, MI",
+"state": "MI"
+},
+{
+"airport_code": "ASE",
+"airport_name": "Aspen Pitkin County Sardy Field",
+"city_state": "Aspen, CO",
+"state": "CO"
+},
+{
+"airport_code": "ATL",
+"airport_name": "Hartsfield-Jackson Atlanta International",
+"city_state": "Atlanta, GA",
+"state": "GA"
+},
+{
+"airport_code": "ATW",
+"airport_name": "Appleton International",
+"city_state": "Appleton, WI",
+"state": "WI"
+},
+{
+"airport_code": "ATY",
+"airport_name": "Watertown Regional",
+"city_state": "Watertown, SD",
+"state": "SD"
+},
+{
+"airport_code": "AUS",
+"airport_name": "Austin - Bergstrom International",
+"city_state": "Austin, TX",
+"state": "TX"
+},
+{
+"airport_code": "AVL",
+"airport_name": "Asheville Regional",
+"city_state": "Asheville, NC",
+"state": "NC"
+},
+{
+"airport_code": "AVP",
+"airport_name": "Wilkes Barre Scranton International",
+"city_state": "Scranton/Wilkes-Barre, PA",
+"state": "PA"
+},
+{
+"airport_code": "AZA",
+"airport_name": "Mesa Gateway",
+"city_state": "Phoenix, AZ",
+"state": "AZ"
+},
+{
+"airport_code": "AZO",
+"airport_name": "Kalamazoo/Battle Creek International",
+"city_state": "Kalamazoo, MI",
+"state": "MI"
+},
+{
+"airport_code": "BDL",
+"airport_name": "Bradley International",
+"city_state": "Hartford, CT",
+"state": "CT"
+},
+{
+"airport_code": "BET",
+"airport_name": "Bethel Airport",
+"city_state": "Bethel, AK",
+"state": "AK"
+},
+{
+"airport_code": "BFF",
+"airport_name": "Scottsbluff W Neb Regional Wm B Heilig Field",
+"city_state": "Scottsbluff, NE",
+"state": "NE"
+},
+{
+"airport_code": "BFL",
+"airport_name": "Meadows Field",
+"city_state": "Bakersfield, CA",
+"state": "CA"
+},
+{
+"airport_code": "BGM",
+"airport_name": "Greater Binghamton/Edwin A. Link Field",
+"city_state": "Binghamton, NY",
+"state": "NY"
+},
+{
+"airport_code": "BGR",
+"airport_name": "Bangor International",
+"city_state": "Bangor, ME",
+"state": "ME"
+},
+{
+"airport_code": "BHM",
+"airport_name": "Birmingham-Shuttlesworth International",
+"city_state": "Birmingham, AL",
+"state": "AL"
+},
+{
+"airport_code": "BIH",
+"airport_name": "Bishop Airport",
+"city_state": "Bishop, CA",
+"state": "CA"
+},
+{
+"airport_code": "BIL",
+"airport_name": "Billings Logan International",
+"city_state": "Billings, MT",
+"state": "MT"
+},
+{
+"airport_code": "BIS",
+"airport_name": "Bismarck Municipal",
+"city_state": "Bismarck/Mandan, ND",
+"state": "ND"
+},
+{
+"airport_code": "BJI",
+"airport_name": "Bemidji Regional",
+"city_state": "Bemidji, MN",
+"state": "MN"
+},
+{
+"airport_code": "BLI",
+"airport_name": "Bellingham International",
+"city_state": "Bellingham, WA",
+"state": "WA"
+},
+{
+"airport_code": "BLV",
+"airport_name": "Scott AFB MidAmerica St Louis",
+"city_state": "Belleville, IL",
+"state": "IL"
+},
+{
+"airport_code": "BMI",
+"airport_name": "Central Il Regional Airport at Bloomington",
+"city_state": "Bloomington/Normal, IL",
+"state": "IL"
+},
+{
+"airport_code": "BNA",
+"airport_name": "Nashville International",
+"city_state": "Nashville, TN",
+"state": "TN"
+},
+{
+"airport_code": "BOI",
+"airport_name": "Boise Air Terminal",
+"city_state": "Boise, ID",
+"state": "ID"
+},
+{
+"airport_code": "BOS",
+"airport_name": "Logan International",
+"city_state": "Boston, MA",
+"state": "MA"
+},
+{
+"airport_code": "BPT",
+"airport_name": "Jack Brooks Regional",
+"city_state": "Beaumont/Port Arthur, TX",
+"state": "TX"
+},
+{
+"airport_code": "BQN",
+"airport_name": "Rafael Hernandez",
+"city_state": "Aguadilla, PR",
+"state": "PR"
+},
+{
+"airport_code": "BRD",
+"airport_name": "Brainerd Lakes Regional",
+"city_state": "Brainerd, MN",
+"state": "MN"
+},
+{
+"airport_code": "BRO",
+"airport_name": "Brownsville South Padre Island International",
+"city_state": "Brownsville, TX",
+"state": "TX"
+},
+{
+"airport_code": "BRW",
+"airport_name": "Wiley Post/Will Rogers Memorial",
+"city_state": "Barrow, AK",
+"state": "AK"
+},
+{
+"airport_code": "BTM",
+"airport_name": "Bert Mooney",
+"city_state": "Butte, MT",
+"state": "MT"
+},
+{
+"airport_code": "BTR",
+"airport_name": "Baton Rouge Metropolitan/Ryan Field",
+"city_state": "Baton Rouge, LA",
+"state": "LA"
+},
+{
+"airport_code": "BTV",
+"airport_name": "Patrick Leahy Burlington International",
+"city_state": "Burlington, VT",
+"state": "VT"
+},
+{
+"airport_code": "BUF",
+"airport_name": "Buffalo Niagara International",
+"city_state": "Buffalo, NY",
+"state": "NY"
+},
+{
+"airport_code": "BUR",
+"airport_name": "Bob Hope",
+"city_state": "Burbank, CA",
+"state": "CA"
+},
+{
+"airport_code": "BWI",
+"airport_name": "Baltimore/Washington International Thurgood Marshall",
+"city_state": "Baltimore, MD",
+"state": "MD"
+},
+{
+"airport_code": "BZN",
+"airport_name": "Bozeman Yellowstone International",
+"city_state": "Bozeman, MT",
+"state": "MT"
+},
+{
+"airport_code": "CAE",
+"airport_name": "Columbia Metropolitan",
+"city_state": "Columbia, SC",
+"state": "SC"
+},
+{
+"airport_code": "CAK",
+"airport_name": "Akron-Canton Regional",
+"city_state": "Akron, OH",
+"state": "OH"
+},
+{
+"airport_code": "CDC",
+"airport_name": "Cedar City Regional",
+"city_state": "Cedar City, UT",
+"state": "UT"
+},
+{
+"airport_code": "CDV",
+"airport_name": "Merle K Mudhole Smith",
+"city_state": "Cordova, AK",
+"state": "AK"
+},
+{
+"airport_code": "CHA",
+"airport_name": "Lovell Field",
+"city_state": "Chattanooga, TN",
+"state": "TN"
+},
+{
+"airport_code": "CHO",
+"airport_name": "Charlottesville Albemarle",
+"city_state": "Charlottesville, VA",
+"state": "VA"
+},
+{
+"airport_code": "CHS",
+"airport_name": "Charleston AFB/International",
+"city_state": "Charleston, SC",
+"state": "SC"
+},
+{
+"airport_code": "CID",
+"airport_name": "The Eastern Iowa",
+"city_state": "Cedar Rapids/Iowa City, IA",
+"state": "IA"
+},
+{
+"airport_code": "CIU",
+"airport_name": "Chippewa County International",
+"city_state": "Sault Ste. Marie, MI",
+"state": "MI"
+},
+{
+"airport_code": "CKB",
+"airport_name": "North Central West Virginia",
+"city_state": "Clarksburg/Fairmont, WV",
+"state": "WV"
+},
+{
+"airport_code": "CLD",
+"airport_name": "McClellan-Palomar",
+"city_state": "Carlsbad, CA",
+"state": "CA"
+},
+{
+"airport_code": "CLE",
+"airport_name": "Cleveland-Hopkins International",
+"city_state": "Cleveland, OH",
+"state": "OH"
+},
+{
+"airport_code": "CLL",
+"airport_name": "Easterwood Field",
+"city_state": "College Station/Bryan, TX",
+"state": "TX"
+},
+{
+"airport_code": "CLT",
+"airport_name": "Charlotte Douglas International",
+"city_state": "Charlotte, NC",
+"state": "NC"
+},
+{
+"airport_code": "CMH",
+"airport_name": "John Glenn Columbus International",
+"city_state": "Columbus, OH",
+"state": "OH"
+},
+{
+"airport_code": "CMI",
+"airport_name": "University of Illinois/Willard",
+"city_state": "Champaign/Urbana, IL",
+"state": "IL"
+},
+{
+"airport_code": "CMX",
+"airport_name": "Houghton County Memorial",
+"city_state": "Hancock/Houghton, MI",
+"state": "MI"
+},
+{
+"airport_code": "COD",
+"airport_name": "Yellowstone Regional",
+"city_state": "Cody, WY",
+"state": "WY"
+},
+{
+"airport_code": "COS",
+"airport_name": "City of Colorado Springs Municipal",
+"city_state": "Colorado Springs, CO",
+"state": "CO"
+},
+{
+"airport_code": "COU",
+"airport_name": "Columbia Regional",
+"city_state": "Columbia, MO",
+"state": "MO"
+},
+{
+"airport_code": "CPR",
+"airport_name": "Casper/Natrona County International",
+"city_state": "Casper, WY",
+"state": "WY"
+},
+{
+"airport_code": "CRP",
+"airport_name": "Corpus Christi International",
+"city_state": "Corpus Christi, TX",
+"state": "TX"
+},
+{
+"airport_code": "CRW",
+"airport_name": "West Virginia International Yeager",
+"city_state": "Charleston/Dunbar, WV",
+"state": "WV"
+},
+{
+"airport_code": "CVG",
+"airport_name": "Cincinnati/Northern Kentucky International",
+"city_state": "Cincinnati, OH",
+"state": "OH"
+},
+{
+"airport_code": "CWA",
+"airport_name": "Central Wisconsin",
+"city_state": "Mosinee, WI",
+"state": "WI"
+},
+{
+"airport_code": "CYS",
+"airport_name": "Cheyenne Regional/Jerry Olson Field",
+"city_state": "Cheyenne, WY",
+"state": "WY"
+},
+{
+"airport_code": "DAB",
+"airport_name": "Daytona Beach International",
+"city_state": "Daytona Beach, FL",
+"state": "FL"
+},
+{
+"airport_code": "DAL",
+"airport_name": "Dallas Love Field",
+"city_state": "Dallas, TX",
+"state": "TX"
+},
+{
+"airport_code": "DAY",
+"airport_name": "James M Cox/Dayton International",
+"city_state": "Dayton, OH",
+"state": "OH"
+},
+{
+"airport_code": "DCA",
+"airport_name": "Ronald Reagan Washington National",
+"city_state": "Washington, DC",
+"state": "DC"
+},
+{
+"airport_code": "DDC",
+"airport_name": "Dodge City Regional",
+"city_state": "Dodge City, KS",
+"state": "KS"
+},
+{
+"airport_code": "DEC",
+"airport_name": "Decatur Airport",
+"city_state": "Decatur, IL",
+"state": "IL"
+},
+{
+"airport_code": "DEN",
+"airport_name": "Denver International",
+"city_state": "Denver, CO",
+"state": "CO"
+},
+{
+"airport_code": "DFW",
+"airport_name": "Dallas/Fort Worth International",
+"city_state": "Dallas/Fort Worth, TX",
+"state": "TX"
+},
+{
+"airport_code": "DHN",
+"airport_name": "Dothan Regional",
+"city_state": "Dothan, AL",
+"state": "AL"
+},
+{
+"airport_code": "DIK",
+"airport_name": "Dickinson - Theodore Roosevelt Regional",
+"city_state": "Dickinson, ND",
+"state": "ND"
+},
+{
+"airport_code": "DLG",
+"airport_name": "Dillingham Airport",
+"city_state": "Dillingham, AK",
+"state": "AK"
+},
+{
+"airport_code": "DLH",
+"airport_name": "Duluth International",
+"city_state": "Duluth, MN",
+"state": "MN"
+},
+{
+"airport_code": "DRO",
+"airport_name": "Durango La Plata County",
+"city_state": "Durango, CO",
+"state": "CO"
+},
+{
+"airport_code": "DSM",
+"airport_name": "Des Moines International",
+"city_state": "Des Moines, IA",
+"state": "IA"
+},
+{
+"airport_code": "DTW",
+"airport_name": "Detroit Metro Wayne County",
+"city_state": "Detroit, MI",
+"state": "MI"
+},
+{
+"airport_code": "DVL",
+"airport_name": "Devils Lake Regional",
+"city_state": "Devils Lake, ND",
+"state": "ND"
+},
+{
+"airport_code": "EAR",
+"airport_name": "Kearney Regional",
+"city_state": "Kearney, NE",
+"state": "NE"
+},
+{
+"airport_code": "EAU",
+"airport_name": "Chippewa Valley Regional",
+"city_state": "Eau Claire, WI",
+"state": "WI"
+},
+{
+"airport_code": "ECP",
+"airport_name": "Northwest Florida Beaches International",
+"city_state": "Panama City, FL",
+"state": "FL"
+},
+{
+"airport_code": "EGE",
+"airport_name": "Eagle County Regional",
+"city_state": "Eagle, CO",
+"state": "CO"
+},
+{
+"airport_code": "EKO",
+"airport_name": "Elko Regional",
+"city_state": "Elko, NV",
+"state": "NV"
+},
+{
+"airport_code": "ELM",
+"airport_name": "Elmira/Corning Regional",
+"city_state": "Elmira/Corning, NY",
+"state": "NY"
+},
+{
+"airport_code": "ELP",
+"airport_name": "El Paso International",
+"city_state": "El Paso, TX",
+"state": "TX"
+},
+{
+"airport_code": "ERI",
+"airport_name": "Erie International/Tom Ridge Field",
+"city_state": "Erie, PA",
+"state": "PA"
+},
+{
+"airport_code": "ESC",
+"airport_name": "Delta County",
+"city_state": "Escanaba, MI",
+"state": "MI"
+},
+{
+"airport_code": "EUG",
+"airport_name": "Mahlon Sweet Field",
+"city_state": "Eugene, OR",
+"state": "OR"
+},
+{
+"airport_code": "EVV",
+"airport_name": "Evansville Regional",
+"city_state": "Evansville, IN",
+"state": "IN"
+},
+{
+"airport_code": "EWN",
+"airport_name": "Coastal Carolina Regional",
+"city_state": "New Bern/Morehead/Beaufort, NC",
+"state": "NC"
+},
+{
+"airport_code": "EWR",
+"airport_name": "Newark Liberty International",
+"city_state": "Newark, NJ",
+"state": "NJ"
+},
+{
+"airport_code": "EYW",
+"airport_name": "Key West International",
+"city_state": "Key West, FL",
+"state": "FL"
+},
+{
+"airport_code": "FAI",
+"airport_name": "Fairbanks International",
+"city_state": "Fairbanks, AK",
+"state": "AK"
+},
+{
+"airport_code": "FAR",
+"airport_name": "Hector International",
+"city_state": "Fargo, ND",
+"state": "ND"
+},
+{
+"airport_code": "FAT",
+"airport_name": "Fresno Yosemite International",
+"city_state": "Fresno, CA",
+"state": "CA"
+},
+{
+"airport_code": "FAY",
+"airport_name": "Fayetteville Regional/Grannis Field",
+"city_state": "Fayetteville, NC",
+"state": "NC"
+},
+{
+"airport_code": "FCA",
+"airport_name": "Glacier Park International",
+"city_state": "Kalispell, MT",
+"state": "MT"
+},
+{
+"airport_code": "FLG",
+"airport_name": "Flagstaff Pulliam",
+"city_state": "Flagstaff, AZ",
+"state": "AZ"
+},
+{
+"airport_code": "FLL",
+"airport_name": "Fort Lauderdale-Hollywood International",
+"city_state": "Fort Lauderdale, FL",
+"state": "FL"
+},
+{
+"airport_code": "FMN",
+"airport_name": "Four Corners Regional",
+"city_state": "Farmington, NM",
+"state": "NM"
+},
+{
+"airport_code": "FNT",
+"airport_name": "Bishop International",
+"city_state": "Flint, MI",
+"state": "MI"
+},
+{
+"airport_code": "FOD",
+"airport_name": "Fort Dodge Regional",
+"city_state": "Fort Dodge, IA",
+"state": "IA"
+},
+{
+"airport_code": "FSD",
+"airport_name": "Joe Foss Field",
+"city_state": "Sioux Falls, SD",
+"state": "SD"
+},
+{
+"airport_code": "FSM",
+"airport_name": "Fort Smith Regional",
+"city_state": "Fort Smith, AR",
+"state": "AR"
+},
+{
+"airport_code": "FWA",
+"airport_name": "Fort Wayne International",
+"city_state": "Fort Wayne, IN",
+"state": "IN"
+},
+{
+"airport_code": "GCC",
+"airport_name": "Northeast Wyoming Regional",
+"city_state": "Gillette, WY",
+"state": "WY"
+},
+{
+"airport_code": "GCK",
+"airport_name": "Garden City Regional",
+"city_state": "Garden City, KS",
+"state": "KS"
+},
+{
+"airport_code": "GEG",
+"airport_name": "Spokane International",
+"city_state": "Spokane, WA",
+"state": "WA"
+},
+{
+"airport_code": "GFK",
+"airport_name": "Grand Forks International",
+"city_state": "Grand Forks, ND",
+"state": "ND"
+},
+{
+"airport_code": "GGG",
+"airport_name": "East Texas Regional",
+"city_state": "Longview, TX",
+"state": "TX"
+},
+{
+"airport_code": "GJT",
+"airport_name": "Grand Junction Regional",
+"city_state": "Grand Junction, CO",
+"state": "CO"
+},
+{
+"airport_code": "GNV",
+"airport_name": "Gainesville Regional",
+"city_state": "Gainesville, FL",
+"state": "FL"
+},
+{
+"airport_code": "GPT",
+"airport_name": "Gulfport-Biloxi International",
+"city_state": "Gulfport/Biloxi, MS",
+"state": "MS"
+},
+{
+"airport_code": "GRB",
+"airport_name": "Green Bay Austin Straubel International",
+"city_state": "Green Bay, WI",
+"state": "WI"
+},
+{
+"airport_code": "GRI",
+"airport_name": "Central Nebraska Regional",
+"city_state": "Grand Island, NE",
+"state": "NE"
+},
+{
+"airport_code": "GRK",
+"airport_name": "Robert Gray AAF",
+"city_state": "Killeen, TX",
+"state": "TX"
+},
+{
+"airport_code": "GRR",
+"airport_name": "Gerald R. Ford International",
+"city_state": "Grand Rapids, MI",
+"state": "MI"
+},
+{
+"airport_code": "GSO",
+"airport_name": "Piedmont Triad International",
+"city_state": "Greensboro/High Point, NC",
+"state": "NC"
+},
+{
+"airport_code": "GSP",
+"airport_name": "Greenville-Spartanburg International",
+"city_state": "Greer, SC",
+"state": "SC"
+},
+{
+"airport_code": "GST",
+"airport_name": "Gustavus Airport",
+"city_state": "Gustavus, AK",
+"state": "AK"
+},
+{
+"airport_code": "GTF",
+"airport_name": "Great Falls International",
+"city_state": "Great Falls, MT",
+"state": "MT"
+},
+{
+"airport_code": "GTR",
+"airport_name": "Golden Triangle Regional",
+"city_state": "Columbus, MS",
+"state": "MS"
+},
+{
+"airport_code": "GUC",
+"airport_name": "Gunnison-Crested Butte Regional",
+"city_state": "Gunnison, CO",
+"state": "CO"
+},
+{
+"airport_code": "GUF",
+"airport_name": "Gulf Shores International Jack Edwards Field",
+"city_state": "Gulf Shores, AL",
+"state": "AL"
+},
+{
+"airport_code": "GUM",
+"airport_name": "Guam International",
+"city_state": "Guam, TT",
+"state": "TT"
+},
+{
+"airport_code": "HDN",
+"airport_name": "Yampa Valley",
+"city_state": "Hayden, CO",
+"state": "CO"
+},
+{
+"airport_code": "HGR",
+"airport_name": "Hagerstown Regional-Richard A. Henson Field",
+"city_state": "Hagerstown, MD",
+"state": "MD"
+},
+{
+"airport_code": "HHH",
+"airport_name": "Hilton Head Airport",
+"city_state": "Hilton Head, SC",
+"state": "SC"
+},
+{
+"airport_code": "HIB",
+"airport_name": "Range Regional",
+"city_state": "Hibbing, MN",
+"state": "MN"
+},
+{
+"airport_code": "HLN",
+"airport_name": "Helena Regional",
+"city_state": "Helena, MT",
+"state": "MT"
+},
+{
+"airport_code": "HNL",
+"airport_name": "Daniel K Inouye International",
+"city_state": "Honolulu, HI",
+"state": "HI"
+},
+{
+"airport_code": "HOB",
+"airport_name": "Lea County Regional",
+"city_state": "Hobbs, NM",
+"state": "NM"
+},
+{
+"airport_code": "HOU",
+"airport_name": "William P Hobby",
+"city_state": "Houston, TX",
+"state": "TX"
+},
+{
+"airport_code": "HPN",
+"airport_name": "Westchester County",
+"city_state": "White Plains, NY",
+"state": "NY"
+},
+{
+"airport_code": "HRL",
+"airport_name": "Valley International",
+"city_state": "Harlingen/San Benito, TX",
+"state": "TX"
+},
+{
+"airport_code": "HSV",
+"airport_name": "Huntsville International-Carl T Jones Field",
+"city_state": "Huntsville, AL",
+"state": "AL"
+},
+{
+"airport_code": "HTS",
+"airport_name": "Tri-State/Milton J. Ferguson Field",
+"city_state": "Ashland, WV",
+"state": "WV"
+},
+{
+"airport_code": "HYA",
+"airport_name": "Cape Cod Gateway",
+"city_state": "Hyannis, MA",
+"state": "MA"
+},
+{
+"airport_code": "HYS",
+"airport_name": "Hays Regional",
+"city_state": "Hays, KS",
+"state": "KS"
+},
+{
+"airport_code": "IAD",
+"airport_name": "Washington Dulles International",
+"city_state": "Washington, DC",
+"state": "DC"
+},
+{
+"airport_code": "IAG",
+"airport_name": "Niagara Falls International",
+"city_state": "Niagara Falls, NY",
+"state": "NY"
+},
+{
+"airport_code": "IAH",
+"airport_name": "George Bush Intercontinental/Houston",
+"city_state": "Houston, TX",
+"state": "TX"
+},
+{
+"airport_code": "ICT",
+"airport_name": "Wichita Dwight D Eisenhower National",
+"city_state": "Wichita, KS",
+"state": "KS"
+},
+{
+"airport_code": "IDA",
+"airport_name": "Idaho Falls Regional",
+"city_state": "Idaho Falls, ID",
+"state": "ID"
+},
+{
+"airport_code": "ILM",
+"airport_name": "Wilmington International",
+"city_state": "Wilmington, NC",
+"state": "NC"
+},
+{
+"airport_code": "IMT",
+"airport_name": "Ford",
+"city_state": "Iron Mountain/Kingsfd, MI",
+"state": "MI"
+},
+{
+"airport_code": "IND",
+"airport_name": "Indianapolis International",
+"city_state": "Indianapolis, IN",
+"state": "IN"
+},
+{
+"airport_code": "INL",
+"airport_name": "Falls International Einarson Field",
+"city_state": "International Falls, MN",
+"state": "MN"
+},
+{
+"airport_code": "ISP",
+"airport_name": "Long Island MacArthur",
+"city_state": "Islip, NY",
+"state": "NY"
+},
+{
+"airport_code": "ITH",
+"airport_name": "Ithaca Tompkins International",
+"city_state": "Ithaca/Cortland, NY",
+"state": "NY"
+},
+{
+"airport_code": "ITO",
+"airport_name": "Hilo International",
+"city_state": "Hilo, HI",
+"state": "HI"
+},
+{
+"airport_code": "JAC",
+"airport_name": "Jackson Hole",
+"city_state": "Jackson, WY",
+"state": "WY"
+},
+{
+"airport_code": "JAN",
+"airport_name": "Jackson Medgar Wiley Evers International",
+"city_state": "Jackson/Vicksburg, MS",
+"state": "MS"
+},
+{
+"airport_code": "JAX",
+"airport_name": "Jacksonville International",
+"city_state": "Jacksonville, FL",
+"state": "FL"
+},
+{
+"airport_code": "JFK",
+"airport_name": "John F. Kennedy International",
+"city_state": "New York, NY",
+"state": "NY"
+},
+{
+"airport_code": "JLN",
+"airport_name": "Joplin Regional",
+"city_state": "Joplin, MO",
+"state": "MO"
+},
+{
+"airport_code": "JMS",
+"airport_name": "Jamestown Regional",
+"city_state": "Jamestown, ND",
+"state": "ND"
+},
+{
+"airport_code": "JNU",
+"airport_name": "Juneau International",
+"city_state": "Juneau, AK",
+"state": "AK"
+},
+{
+"airport_code": "JST",
+"airport_name": "John Murtha Johnstown-Cambria County",
+"city_state": "Johnstown, PA",
+"state": "PA"
+},
+{
+"airport_code": "KOA",
+"airport_name": "Ellison Onizuka Kona International at Keahole",
+"city_state": "Kona, HI",
+"state": "HI"
+},
+{
+"airport_code": "KTN",
+"airport_name": "Ketchikan International",
+"city_state": "Ketchikan, AK",
+"state": "AK"
+},
+{
+"airport_code": "LAF",
+"airport_name": "Purdue University",
+"city_state": "Lafayette, IN",
+"state": "IN"
+},
+{
+"airport_code": "LAN",
+"airport_name": "Capital Region International",
+"city_state": "Lansing, MI",
+"state": "MI"
+},
+{
+"airport_code": "LAR",
+"airport_name": "Laramie Regional",
+"city_state": "Laramie, WY",
+"state": "WY"
+},
+{
+"airport_code": "LAS",
+"airport_name": "Harry Reid International",
+"city_state": "Las Vegas, NV",
+"state": "NV"
+},
+{
+"airport_code": "LAW",
+"airport_name": "Lawton-Fort Sill Regional",
+"city_state": "Lawton/Fort Sill, OK",
+"state": "OK"
+},
+{
+"airport_code": "LAX",
+"airport_name": "Los Angeles International",
+"city_state": "Los Angeles, CA",
+"state": "CA"
+},
+{
+"airport_code": "LBB",
+"airport_name": "Lubbock Preston Smith International",
+"city_state": "Lubbock, TX",
+"state": "TX"
+},
+{
+"airport_code": "LBE",
+"airport_name": "Arnold Palmer Regional",
+"city_state": "Latrobe, PA",
+"state": "PA"
+},
+{
+"airport_code": "LBF",
+"airport_name": "North Platte Regional Airport Lee Bird Field",
+"city_state": "North Platte, NE",
+"state": "NE"
+},
+{
+"airport_code": "LBL",
+"airport_name": "Liberal Mid-America Regional",
+"city_state": "Liberal, KS",
+"state": "KS"
+},
+{
+"airport_code": "LCH",
+"airport_name": "Lake Charles Regional",
+"city_state": "Lake Charles, LA",
+"state": "LA"
+},
+{
+"airport_code": "LCK",
+"airport_name": "Rickenbacker International",
+"city_state": "Columbus, OH",
+"state": "OH"
+},
+{
+"airport_code": "LEX",
+"airport_name": "Blue Grass",
+"city_state": "Lexington, KY",
+"state": "KY"
+},
+{
+"airport_code": "LFT",
+"airport_name": "Lafayette Regional Paul Fournet Field",
+"city_state": "Lafayette, LA",
+"state": "LA"
+},
+{
+"airport_code": "LGA",
+"airport_name": "LaGuardia",
+"city_state": "New York, NY",
+"state": "NY"
+},
+{
+"airport_code": "LGB",
+"airport_name": "Long Beach Airport",
+"city_state": "Long Beach, CA",
+"state": "CA"
+},
+{
+"airport_code": "LIH",
+"airport_name": "Lihue Airport",
+"city_state": "Lihue, HI",
+"state": "HI"
+},
+{
+"airport_code": "LIT",
+"airport_name": "Bill and Hillary Clinton Nat Adams Field",
+"city_state": "Little Rock, AR",
+"state": "AR"
+},
+{
+"airport_code": "LNK",
+"airport_name": "Lincoln Airport",
+"city_state": "Lincoln, NE",
+"state": "NE"
+},
+{
+"airport_code": "LRD",
+"airport_name": "Laredo International",
+"city_state": "Laredo, TX",
+"state": "TX"
+},
+{
+"airport_code": "LSE",
+"airport_name": "La Crosse Regional",
+"city_state": "La Crosse, WI",
+"state": "WI"
+},
+{
+"airport_code": "LWS",
+"airport_name": "Lewiston Nez Perce County",
+"city_state": "Lewiston, ID",
+"state": "ID"
+},
+{
+"airport_code": "MAF",
+"airport_name": "Midland International Air and Space Port",
+"city_state": "Midland/Odessa, TX",
+"state": "TX"
+},
+{
+"airport_code": "MBS",
+"airport_name": "MBS International",
+"city_state": "Saginaw/Bay City/Midland, MI",
+"state": "MI"
+},
+{
+"airport_code": "MCI",
+"airport_name": "Kansas City International",
+"city_state": "Kansas City, MO",
+"state": "MO"
+},
+{
+"airport_code": "MCO",
+"airport_name": "Orlando International",
+"city_state": "Orlando, FL",
+"state": "FL"
+},
+{
+"airport_code": "MCW",
+"airport_name": "Mason City Municipal",
+"city_state": "Mason City, IA",
+"state": "IA"
+},
+{
+"airport_code": "MDT",
+"airport_name": "Harrisburg International",
+"city_state": "Harrisburg, PA",
+"state": "PA"
+},
+{
+"airport_code": "MDW",
+"airport_name": "Chicago Midway International",
+"city_state": "Chicago, IL",
+"state": "IL"
+},
+{
+"airport_code": "MEI",
+"airport_name": "Key Field",
+"city_state": "Meridian, MS",
+"state": "MS"
+},
+{
+"airport_code": "MEM",
+"airport_name": "Memphis International",
+"city_state": "Memphis, TN",
+"state": "TN"
+},
+{
+"airport_code": "MFE",
+"airport_name": "McAllen International",
+"city_state": "Mission/McAllen/Edinburg, TX",
+"state": "TX"
+},
+{
+"airport_code": "MFR",
+"airport_name": "Rogue Valley International - Medford",
+"city_state": "Medford, OR",
+"state": "OR"
+},
+{
+"airport_code": "MGM",
+"airport_name": "Montgomery Regional",
+"city_state": "Montgomery, AL",
+"state": "AL"
+},
+{
+"airport_code": "MGW",
+"airport_name": "Morgantown Municipal Walter L Bill Hart Field",
+"city_state": "Morgantown, WV",
+"state": "WV"
+},
+{
+"airport_code": "MHK",
+"airport_name": "Manhattan Regional",
+"city_state": "Manhattan/Ft. Riley, KS",
+"state": "KS"
+},
+{
+"airport_code": "MHT",
+"airport_name": "Manchester Boston Regional",
+"city_state": "Manchester, NH",
+"state": "NH"
+},
+{
+"airport_code": "MIA",
+"airport_name": "Miami International",
+"city_state": "Miami, FL",
+"state": "FL"
+},
+{
+"airport_code": "MKE",
+"airport_name": "General Mitchell International",
+"city_state": "Milwaukee, WI",
+"state": "WI"
+},
+{
+"airport_code": "MLB",
+"airport_name": "Melbourne Orlando International",
+"city_state": "Melbourne, FL",
+"state": "FL"
+},
+{
+"airport_code": "MLI",
+"airport_name": "Quad Cities International",
+"city_state": "Moline, IL",
+"state": "IL"
+},
+{
+"airport_code": "MLU",
+"airport_name": "Monroe Regional",
+"city_state": "Monroe, LA",
+"state": "LA"
+},
+{
+"airport_code": "MOB",
+"airport_name": "Mobile Regional",
+"city_state": "Mobile, AL",
+"state": "AL"
+},
+{
+"airport_code": "MOT",
+"airport_name": "Minot International",
+"city_state": "Minot, ND",
+"state": "ND"
+},
+{
+"airport_code": "MQT",
+"airport_name": "Marquette Sawyer Regional",
+"city_state": "Marquette, MI",
+"state": "MI"
+},
+{
+"airport_code": "MRY",
+"airport_name": "Monterey Regional",
+"city_state": "Monterey, CA",
+"state": "CA"
+},
+{
+"airport_code": "MSN",
+"airport_name": "Dane County Regional-Truax Field",
+"city_state": "Madison, WI",
+"state": "WI"
+},
+{
+"airport_code": "MSO",
+"airport_name": "Missoula Montana",
+"city_state": "Missoula, MT",
+"state": "MT"
+},
+{
+"airport_code": "MSP",
+"airport_name": "Minneapolis-St Paul International",
+"city_state": "Minneapolis, MN",
+"state": "MN"
+},
+{
+"airport_code": "MSY",
+"airport_name": "Louis Armstrong New Orleans International",
+"city_state": "New Orleans, LA",
+"state": "LA"
+},
+{
+"airport_code": "MTJ",
+"airport_name": "Montrose Regional",
+"city_state": "Montrose/Delta, CO",
+"state": "CO"
+},
+{
+"airport_code": "MVY",
+"airport_name": "Martha's Vineyard Airport",
+"city_state": "Martha's Vineyard, MA",
+"state": "MA"
+},
+{
+"airport_code": "MYR",
+"airport_name": "Myrtle Beach International",
+"city_state": "Myrtle Beach, SC",
+"state": "SC"
+},
+{
+"airport_code": "OAJ",
+"airport_name": "Albert J Ellis",
+"city_state": "Jacksonville/Camp Lejeune, NC",
+"state": "NC"
+},
+{
+"airport_code": "OAK",
+"airport_name": "Oakland International",
+"city_state": "Oakland, CA",
+"state": "CA"
+},
+{
+"airport_code": "OGG",
+"airport_name": "Kahului Airport",
+"city_state": "Kahului, HI",
+"state": "HI"
+},
+{
+"airport_code": "OKC",
+"airport_name": "Okc Will Rogers International",
+"city_state": "Oklahoma City, OK",
+"state": "OK"
+},
+{
+"airport_code": "OMA",
+"airport_name": "Eppley Airfield",
+"city_state": "Omaha, NE",
+"state": "NE"
+},
+{
+"airport_code": "OME",
+"airport_name": "Nome Airport",
+"city_state": "Nome, AK",
+"state": "AK"
+},
+{
+"airport_code": "ONT",
+"airport_name": "Ontario International",
+"city_state": "Ontario, CA",
+"state": "CA"
+},
+{
+"airport_code": "ORD",
+"airport_name": "Chicago O'Hare International",
+"city_state": "Chicago, IL",
+"state": "IL"
+},
+{
+"airport_code": "ORF",
+"airport_name": "Norfolk International",
+"city_state": "Norfolk, VA",
+"state": "VA"
+},
+{
+"airport_code": "ORH",
+"airport_name": "Worcester Regional",
+"city_state": "Worcester, MA",
+"state": "MA"
+},
+{
+"airport_code": "OTH",
+"airport_name": "Southwest Oregon Regional",
+"city_state": "North Bend/Coos Bay, OR",
+"state": "OR"
+},
+{
+"airport_code": "OTZ",
+"airport_name": "Ralph Wien Memorial",
+"city_state": "Kotzebue, AK",
+"state": "AK"
+},
+{
+"airport_code": "PAE",
+"airport_name": "Seattle Paine Field International",
+"city_state": "Everett, WA",
+"state": "WA"
+},
+{
+"airport_code": "PBG",
+"airport_name": "Plattsburgh International",
+"city_state": "Plattsburgh, NY",
+"state": "NY"
+},
+{
+"airport_code": "PBI",
+"airport_name": "Palm Beach International",
+"city_state": "West Palm Beach/Palm Beach, FL",
+"state": "FL"
+},
+{
+"airport_code": "PDX",
+"airport_name": "Portland International",
+"city_state": "Portland, OR",
+"state": "OR"
+},
+{
+"airport_code": "PGD",
+"airport_name": "Punta Gorda Airport",
+"city_state": "Punta Gorda, FL",
+"state": "FL"
+},
+{
+"airport_code": "PHF",
+"airport_name": "Newport News/Williamsburg International",
+"city_state": "Newport News/Williamsburg, VA",
+"state": "VA"
+},
+{
+"airport_code": "PHL",
+"airport_name": "Philadelphia International",
+"city_state": "Philadelphia, PA",
+"state": "PA"
+},
+{
+"airport_code": "PHX",
+"airport_name": "Phoenix Sky Harbor International",
+"city_state": "Phoenix, AZ",
+"state": "AZ"
+},
+{
+"airport_code": "PIA",
+"airport_name": "General Downing - Peoria International",
+"city_state": "Peoria, IL",
+"state": "IL"
+},
+{
+"airport_code": "PIB",
+"airport_name": "Hattiesburg-Laurel Regional",
+"city_state": "Hattiesburg/Laurel, MS",
+"state": "MS"
+},
+{
+"airport_code": "PIE",
+"airport_name": "St Pete Clearwater International",
+"city_state": "St. Petersburg, FL",
+"state": "FL"
+},
+{
+"airport_code": "PIH",
+"airport_name": "Pocatello Regional",
+"city_state": "Pocatello, ID",
+"state": "ID"
+},
+{
+"airport_code": "PIR",
+"airport_name": "Pierre Regional",
+"city_state": "Pierre, SD",
+"state": "SD"
+},
+{
+"airport_code": "PIT",
+"airport_name": "Pittsburgh International",
+"city_state": "Pittsburgh, PA",
+"state": "PA"
+},
+{
+"airport_code": "PLN",
+"airport_name": "Pellston Regional Emmet County",
+"city_state": "Pellston, MI",
+"state": "MI"
+},
+{
+"airport_code": "PNS",
+"airport_name": "Pensacola International",
+"city_state": "Pensacola, FL",
+"state": "FL"
+},
+{
+"airport_code": "PPG",
+"airport_name": "Pago Pago International",
+"city_state": "Pago Pago, TT",
+"state": "TT"
+},
+{
+"airport_code": "PQI",
+"airport_name": "Presque Isle International",
+"city_state": "Presque Isle/Houlton, ME",
+"state": "ME"
+},
+{
+"airport_code": "PRC",
+"airport_name": "Prescott Regional Ernest A Love Field",
+"city_state": "Prescott, AZ",
+"state": "AZ"
+},
+{
+"airport_code": "PSC",
+"airport_name": "Tri Cities",
+"city_state": "Pasco/Kennewick/Richland, WA",
+"state": "WA"
+},
+{
+"airport_code": "PSE",
+"airport_name": "Mercedita",
+"city_state": "Ponce, PR",
+"state": "PR"
+},
+{
+"airport_code": "PSG",
+"airport_name": "Petersburg James A Johnson",
+"city_state": "Petersburg, AK",
+"state": "AK"
+},
+{
+"airport_code": "PSM",
+"airport_name": "Portsmouth International at Pease",
+"city_state": "Portsmouth, NH",
+"state": "NH"
+},
+{
+"airport_code": "PSP",
+"airport_name": "Palm Springs International",
+"city_state": "Palm Springs, CA",
+"state": "CA"
+},
+{
+"airport_code": "PVD",
+"airport_name": "Rhode Island Tf Green International",
+"city_state": "Providence, RI",
+"state": "RI"
+},
+{
+"airport_code": "PVU",
+"airport_name": "Provo Municipal",
+"city_state": "Provo, UT",
+"state": "UT"
+},
+{
+"airport_code": "PWM",
+"airport_name": "Portland International Jetport",
+"city_state": "Portland, ME",
+"state": "ME"
+},
+{
+"airport_code": "RAP",
+"airport_name": "Rapid City Regional",
+"city_state": "Rapid City, SD",
+"state": "SD"
+},
+{
+"airport_code": "RDD",
+"airport_name": "Redding Regional",
+"city_state": "Redding, CA",
+"state": "CA"
+},
+{
+"airport_code": "RDM",
+"airport_name": "Roberts Field",
+"city_state": "Bend/Redmond, OR",
+"state": "OR"
+},
+{
+"airport_code": "RDU",
+"airport_name": "Raleigh-Durham International",
+"city_state": "Raleigh/Durham, NC",
+"state": "NC"
+},
+{
+"airport_code": "RFD",
+"airport_name": "Chicago/Rockford International",
+"city_state": "Rockford, IL",
+"state": "IL"
+},
+{
+"airport_code": "RHI",
+"airport_name": "Rhinelander/Oneida County",
+"city_state": "Rhinelander, WI",
+"state": "WI"
+},
+{
+"airport_code": "RIC",
+"airport_name": "Richmond International",
+"city_state": "Richmond, VA",
+"state": "VA"
+},
+{
+"airport_code": "RIW",
+"airport_name": "Central Wyoming Regional",
+"city_state": "Riverton/Lander, WY",
+"state": "WY"
+},
+{
+"airport_code": "RKS",
+"airport_name": "Southwest Wyoming Regional",
+"city_state": "Rock Springs, WY",
+"state": "WY"
+},
+{
+"airport_code": "RNO",
+"airport_name": "Reno/Tahoe International",
+"city_state": "Reno, NV",
+"state": "NV"
+},
+{
+"airport_code": "ROA",
+"airport_name": "Roanoke Blacksburg Regional",
+"city_state": "Roanoke, VA",
+"state": "VA"
+},
+{
+"airport_code": "ROC",
+"airport_name": "Frederick Douglass Grtr Rochester International",
+"city_state": "Rochester, NY",
+"state": "NY"
+},
+{
+"airport_code": "ROW",
+"airport_name": "Roswell Air Center",
+"city_state": "Roswell, NM",
+"state": "NM"
+},
+{
+"airport_code": "RST",
+"airport_name": "Rochester International",
+"city_state": "Rochester, MN",
+"state": "MN"
+},
+{
+"airport_code": "RSW",
+"airport_name": "Southwest Florida International",
+"city_state": "Fort Myers, FL",
+"state": "FL"
+},
+{
+"airport_code": "SAF",
+"airport_name": "Santa Fe Regional",
+"city_state": "Santa Fe, NM",
+"state": "NM"
+},
+{
+"airport_code": "SAN",
+"airport_name": "San Diego International",
+"city_state": "San Diego, CA",
+"state": "CA"
+},
+{
+"airport_code": "SAT",
+"airport_name": "San Antonio International",
+"city_state": "San Antonio, TX",
+"state": "TX"
+},
+{
+"airport_code": "SAV",
+"airport_name": "Savannah/Hilton Head International",
+"city_state": "Savannah, GA",
+"state": "GA"
+},
+{
+"airport_code": "SBA",
+"airport_name": "Santa Barbara Municipal",
+"city_state": "Santa Barbara, CA",
+"state": "CA"
+},
+{
+"airport_code": "SBN",
+"airport_name": "South Bend International",
+"city_state": "South Bend, IN",
+"state": "IN"
+},
+{
+"airport_code": "SBP",
+"airport_name": "San Luis Obispo County Regional",
+"city_state": "San Luis Obispo, CA",
+"state": "CA"
+},
+{
+"airport_code": "SCC",
+"airport_name": "Deadhorse Airport",
+"city_state": "Deadhorse, AK",
+"state": "AK"
+},
+{
+"airport_code": "SCE",
+"airport_name": "State College Regional",
+"city_state": "State College, PA",
+"state": "PA"
+},
+{
+"airport_code": "SCK",
+"airport_name": "Stockton Metro",
+"city_state": "Stockton, CA",
+"state": "CA"
+},
+{
+"airport_code": "SDF",
+"airport_name": "Louisville Muhammad Ali International",
+"city_state": "Louisville, KY",
+"state": "KY"
+},
+{
+"airport_code": "SEA",
+"airport_name": "Seattle/Tacoma International",
+"city_state": "Seattle, WA",
+"state": "WA"
+},
+{
+"airport_code": "SFB",
+"airport_name": "Orlando Sanford International",
+"city_state": "Sanford, FL",
+"state": "FL"
+},
+{
+"airport_code": "SFO",
+"airport_name": "San Francisco International",
+"city_state": "San Francisco, CA",
+"state": "CA"
+},
+{
+"airport_code": "SGF",
+"airport_name": "Springfield-Branson National",
+"city_state": "Springfield, MO",
+"state": "MO"
+},
+{
+"airport_code": "SGU",
+"airport_name": "St George Regional",
+"city_state": "St. George, UT",
+"state": "UT"
+},
+{
+"airport_code": "SHR",
+"airport_name": "Sheridan County",
+"city_state": "Sheridan, WY",
+"state": "WY"
+},
+{
+"airport_code": "SHV",
+"airport_name": "Shreveport Regional",
+"city_state": "Shreveport, LA",
+"state": "LA"
+},
+{
+"airport_code": "SIT",
+"airport_name": "Sitka Rocky Gutierrez",
+"city_state": "Sitka, AK",
+"state": "AK"
+},
+{
+"airport_code": "SJC",
+"airport_name": "Norman Y. Mineta San Jose International",
+"city_state": "San Jose, CA",
+"state": "CA"
+},
+{
+"airport_code": "SJT",
+"airport_name": "San Angelo Regional/Mathis Field",
+"city_state": "San Angelo, TX",
+"state": "TX"
+},
+{
+"airport_code": "SJU",
+"airport_name": "Luis Munoz Marin International",
+"city_state": "San Juan, PR",
+"state": "PR"
+},
+{
+"airport_code": "SLC",
+"airport_name": "Salt Lake City International",
+"city_state": "Salt Lake City, UT",
+"state": "UT"
+},
+{
+"airport_code": "SLN",
+"airport_name": "Salina Regional",
+"city_state": "Salina, KS",
+"state": "KS"
+},
+{
+"airport_code": "SMF",
+"airport_name": "Sacramento International",
+"city_state": "Sacramento, CA",
+"state": "CA"
+},
+{
+"airport_code": "SMX",
+"airport_name": "Santa Maria Public/Capt. G. Allan Hancock Field",
+"city_state": "Santa Maria, CA",
+"state": "CA"
+},
+{
+"airport_code": "SNA",
+"airport_name": "John Wayne Airport-Orange County",
+"city_state": "Santa Ana, CA",
+"state": "CA"
+},
+{
+"airport_code": "SPI",
+"airport_name": "Abraham Lincoln Capital",
+"city_state": "Springfield, IL",
+"state": "IL"
+},
+{
+"airport_code": "SPN",
+"airport_name": "Francisco C. Ada Saipan International",
+"city_state": "Saipan, TT",
+"state": "TT"
+},
+{
+"airport_code": "SPS",
+"airport_name": "Sheppard AFB/Wichita Falls Municipal",
+"city_state": "Wichita Falls, TX",
+"state": "TX"
+},
+{
+"airport_code": "SRQ",
+"airport_name": "Sarasota/Bradenton International",
+"city_state": "Sarasota/Bradenton, FL",
+"state": "FL"
+},
+{
+"airport_code": "STC",
+"airport_name": "St. Cloud Regional",
+"city_state": "St. Cloud, MN",
+"state": "MN"
+},
+{
+"airport_code": "STL",
+"airport_name": "St Louis Lambert International",
+"city_state": "St. Louis, MO",
+"state": "MO"
+},
+{
+"airport_code": "STS",
+"airport_name": "Charles M. Schulz - Sonoma County",
+"city_state": "Santa Rosa, CA",
+"state": "CA"
+},
+{
+"airport_code": "STT",
+"airport_name": "Cyril E King",
+"city_state": "Charlotte Amalie, VI",
+"state": "VI"
+},
+{
+"airport_code": "STX",
+"airport_name": "Henry E. Rohlsen",
+"city_state": "Christiansted, VI",
+"state": "VI"
+},
+{
+"airport_code": "SUN",
+"airport_name": "Friedman Memorial",
+"city_state": "Sun Valley/Hailey/Ketchum, ID",
+"state": "ID"
+},
+{
+"airport_code": "SUX",
+"airport_name": "Sioux Gateway Brig Gen Bud Day Field",
+"city_state": "Sioux City, IA",
+"state": "IA"
+},
+{
+"airport_code": "SWF",
+"airport_name": "New York Stewart International",
+"city_state": "Newburgh/Poughkeepsie, NY",
+"state": "NY"
+},
+{
+"airport_code": "SWO",
+"airport_name": "Stillwater Regional",
+"city_state": "Stillwater, OK",
+"state": "OK"
+},
+{
+"airport_code": "SYR",
+"airport_name": "Syracuse Hancock International",
+"city_state": "Syracuse, NY",
+"state": "NY"
+},
+{
+"airport_code": "TLH",
+"airport_name": "Tallahassee International",
+"city_state": "Tallahassee, FL",
+"state": "FL"
+},
+{
+"airport_code": "TOL",
+"airport_name": "Eugene F Kranz Toledo Express",
+"city_state": "Toledo, OH",
+"state": "OH"
+},
+{
+"airport_code": "TPA",
+"airport_name": "Tampa International",
+"city_state": "Tampa, FL",
+"state": "FL"
+},
+{
+"airport_code": "TRI",
+"airport_name": "Tri Cities",
+"city_state": "Bristol/Johnson City/Kingsport, TN",
+"state": "TN"
+},
+{
+"airport_code": "TTN",
+"airport_name": "Trenton Mercer",
+"city_state": "Trenton, NJ",
+"state": "NJ"
+},
+{
+"airport_code": "TUL",
+"airport_name": "Tulsa International",
+"city_state": "Tulsa, OK",
+"state": "OK"
+},
+{
+"airport_code": "TUS",
+"airport_name": "Tucson International",
+"city_state": "Tucson, AZ",
+"state": "AZ"
+},
+{
+"airport_code": "TVC",
+"airport_name": "Cherry Capital",
+"city_state": "Traverse City, MI",
+"state": "MI"
+},
+{
+"airport_code": "TWF",
+"airport_name": "Joslin Field - Magic Valley Regional",
+"city_state": "Twin Falls, ID",
+"state": "ID"
+},
+{
+"airport_code": "TXK",
+"airport_name": "Texarkana Regional-Webb Field",
+"city_state": "Texarkana, AR",
+"state": "AR"
+},
+{
+"airport_code": "TYR",
+"airport_name": "Tyler Pounds Regional",
+"city_state": "Tyler, TX",
+"state": "TX"
+},
+{
+"airport_code": "TYS",
+"airport_name": "McGhee Tyson",
+"city_state": "Knoxville, TN",
+"state": "TN"
+},
+{
+"airport_code": "USA",
+"airport_name": "Concord Padgett Regional",
+"city_state": "Concord, NC",
+"state": "NC"
+},
+{
+"airport_code": "VCT",
+"airport_name": "Victoria Regional",
+"city_state": "Victoria, TX",
+"state": "TX"
+},
+{
+"airport_code": "VPS",
+"airport_name": "Eglin AFB Destin Fort Walton Beach",
+"city_state": "Valparaiso, FL",
+"state": "FL"
+},
+{
+"airport_code": "VRB",
+"airport_name": "Vero Beach Regional",
+"city_state": "Vero Beach, FL",
+"state": "FL"
+},
+{
+"airport_code": "WRG",
+"airport_name": "Wrangell Airport",
+"city_state": "Wrangell, AK",
+"state": "AK"
+},
+{
+"airport_code": "WYS",
+"airport_name": "Yellowstone",
+"city_state": "West Yellowstone, MT",
+"state": "MT"
+},
+{
+"airport_code": "XNA",
+"airport_name": "Northwest Arkansas National",
+"city_state": "Fayetteville, AR",
+"state": "AR"
+},
+{
+"airport_code": "XWA",
+"airport_name": "Williston Basin International",
+"city_state": "Williston, ND",
+"state": "ND"
+},
+{
+"airport_code": "YAK",
+"airport_name": "Yakutat Airport",
+"city_state": "Yakutat, AK",
+"state": "AK"
+},
+{
+"airport_code": "YUM",
+"airport_name": "Yuma MCAS/Yuma International",
+"city_state": "Yuma, AZ",
+"state": "AZ"
+}
+]
