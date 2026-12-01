@@ -1,4 +1,4 @@
-# Where do US flight delays come from?
+# Where do US domestic flight delays come from?
 
 An end-to-end analytics project on **7 million US domestic flights from 2025**: raw government data → Python → SQL Server → Power BI → a public web dashboard with two views, one for **airline operations** and one for **travelers**.
 
