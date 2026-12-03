@@ -551,6 +551,34 @@
     return D.airports[code] ? code : "";
   }
 
+  // Airport search box. A datalist only suggests options matching the current text,
+  // so once an airport is chosen the list would show just that one. On focus the box
+  // empties (the current choice stays visible as placeholder) so the full list shows;
+  // leaving without picking restores it, and deleting the text clears the filter.
+  function airportPicker(input, apply) {
+    const defaultPh = input.placeholder;
+    let saved = "", typed = false;
+    input.addEventListener("focus", () => {
+      saved = input.value; typed = false;
+      if (saved) { input.placeholder = saved; input.value = ""; }
+    });
+    input.addEventListener("input", () => { typed = true; });
+    input.addEventListener("change", () => {
+      if (!input.value) return;                    // handled on blur
+      const code = airportFromInput(input.value);
+      if (!code) { input.value = saved; return; }  // not a known airport: keep the old choice
+      saved = input.value; typed = false;
+      apply(code);
+    });
+    input.addEventListener("blur", () => {
+      if (!input.value) {
+        if (typed && saved) { saved = ""; apply(""); }  // user deleted it: back to all airports
+        else input.value = saved;                       // just looked: keep the choice
+      }
+      input.placeholder = defaultPh;
+    });
+  }
+
   function setupControls() {
     const monthOpts = `<option value="0">All months</option>` + MONTHS.map((m, i) => `<option value="${i + 1}">${m}</option>`).join("");
     $("#f-month").innerHTML = monthOpts;
@@ -567,22 +595,14 @@
     document.querySelectorAll(".nav button").forEach(b => b.addEventListener("click", () => { state.page = b.dataset.page; toHash(); renderOps(); }));
     $("#f-month").addEventListener("change", e => { state.ops.month = +e.target.value; renderOps(); });
     $("#f-carrier").addEventListener("change", e => { state.ops.carrier = e.target.value; renderOps(); });
-    $("#f-airport").addEventListener("change", e => {
-      state.ops.airport = airportFromInput(e.target.value);
-      if (!state.ops.airport) e.target.value = "";
-      renderOps();
-    });
+    airportPicker($("#f-airport"), code => { state.ops.airport = code; renderOps(); });
     $("#f-reset").addEventListener("click", () => {
       state.ops = { month: 0, carrier: "", airport: "" };
       $("#f-month").value = "0"; $("#f-carrier").value = ""; $("#f-airport").value = "";
       renderOps();
     });
     $("#t-month").addEventListener("change", e => { state.trav.month = +e.target.value; renderTraveler(); });
-    $("#t-airport").addEventListener("change", e => {
-      state.trav.airport = airportFromInput(e.target.value);
-      if (!state.trav.airport) e.target.value = "";
-      renderTraveler();
-    });
+    airportPicker($("#t-airport"), code => { state.trav.airport = code; renderTraveler(); });
     window.addEventListener("hashchange", () => { fromHash(); render(); });
   }
 
