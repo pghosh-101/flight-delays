@@ -205,14 +205,28 @@
     return MONTHS.map((_, i) => metrics(g.get(i + 1) || {}));
   }
 
+  // On-time % by departure hour. Uses the airport x month x hour file when a month is
+  // picked and no airline is filtered (that file has no airline column); otherwise the
+  // full-year file. The result's monthApplied flag says which was used.
   function byHour(f) {
-    const rows = select(D.hourly, f, false);
+    const useMonth = !!(f.month && !f.carrier && D.hourlyMonth);
+    const rows = useMonth
+      ? D.hourlyMonth.filter(r => r.m === f.month && (!f.airport || r.origin === f.airport))
+      : select(D.hourly, f, false);
     const total = rows.reduce((a, r) => a + r.flights, 0);
     const g = groupSum(rows, r => r.h);
-    return [...g.entries()]
-      .filter(([, s]) => s.flights >= total * 0.004 && s.operated > 0)
+    const out = [...g.entries()]
+      .filter(([, s]) => s.operated >= Math.max(15, total * 0.004))   // skip hours with too few flights
       .map(([h, s]) => ({ h, v: s.on_time / s.operated, n: s.flights }))
       .sort((a, b) => a.h - b.h);
+    out.monthApplied = useMonth;
+    return out;
+  }
+
+  // First hour in the preference list that has data, e.g. 6am, else 5am, else 7am.
+  function hourNear(hours, prefs) {
+    for (const h of prefs) { const d = hours.find(x => x.h === h); if (d && ok(d.v)) return d; }
+    return null;
   }
 
   function scopeText(f) {
@@ -323,7 +337,7 @@
       return {
         html: `
         <h1>${esc(head)}</h1>
-        <p class="scope">${esc(scopeText({ ...f, month: 0 }))}${f.month ? " · month filter doesn't apply to this page" : ""}</p>
+        <p class="scope">${esc(scopeText(hours.monthApplied ? f : { ...f, month: 0 }))}${f.month && !hours.monthApplied ? (f.carrier ? " · the month filter can't be combined with an airline on this page" : " · month filter not available yet") : ""}</p>
         <div class="kpis">
           <div class="kpi"><b style="color:var(--good)">${pct(early, 0)}</b><span>On time, 6am departures</span></div>
           <div class="kpi"><b style="color:var(--warn)">${pct(eve, 0)}</b><span>On time, 6pm departures</span></div>
@@ -337,6 +351,7 @@
         </div>
         <div class="panel">
           <h2>On-time % by day of the week</h2>
+          ${f.month ? '<p class="note">Covers the full year; the weekday chart isn\'t split by month.</p>' : ""}
           ${barList(days.map(d => ({ ...d, cls: d === worstDay ? "warn" : d === bestDay ? "" : "mut" })), { max: 1, base: 0.5 })}
         </div>
         <div class="target"><b>Where to target:</b> evening flights inherit the day's delays. Protect the first wave of the morning and add buffer to afternoon and evening rotations.</div>`,
@@ -482,8 +497,11 @@
       : `<p>Not enough flights from this airport in ${esc(when)} to compare airlines.</p>`;
 
     // Time of day
-    const hours = byHour({ airport: f.airport });
-    const at = h => (hours.find(d => d.h === h) || {}).v;
+    const hours = byHour({ airport: f.airport, month: f.month });
+    const early = hourNear(hours, [6, 5, 7]), eve = hourNear(hours, [18, 17, 19]);
+    const hourScope = (hours.monthApplied ? MONTHS[f.month - 1] + " 2025" : "All of 2025")
+      + (f.airport ? ", flights departing " + f.airport : ", all US airports")
+      + (f.month && !hours.monthApplied ? ". Month-by-hour data isn't available yet, so this shows the full year." : ".");
 
     // Months
     const months = byMonth(select(D.monthly, { airport: f.airport }));
@@ -504,9 +522,10 @@
       </section>
       <section class="tsec">
         <div><h2>Fly early</h2>
-          <p>${ok(at(6)) && ok(at(18)) ? `${pct(at(6), 0)} of 6am flights arrive on time, compared with ${pct(at(18), 0)} at 6pm.` : "Earlier flights are usually more reliable."}
+          <p>${early && eve ? `${pct(early.v, 0)} of ${hourLabel(early.h)} flights arrive on time, compared with ${pct(eve.v, 0)} at ${hourLabel(eve.h)}.` : "Earlier flights are usually more reliable."}
           Delays build up through the day, so the first flights out are the safest bet.</p>
-          ${ok(at(6)) ? `<div class="big">${pct(at(6), 0)}</div><p>on time at 6am</p>` : ""}</div>
+          ${early ? `<div class="big">${pct(early.v, 0)}</div><p>on time at ${hourLabel(early.h)}</p>` : ""}
+          <p style="font-size:13px">${esc(hourScope)}</p></div>
         <div class="card"><div class="fig short" id="t-hour"></div></div>
       </section>
       <section class="tsec">
@@ -662,6 +681,9 @@
         get("carriers.json"), get("airports.json"), get("meta.json")
       ]);
       Object.assign(D, { monthly, hourly, weekday, carriers, meta });
+      // Optional: airport x month x hour summary. Without it, hour charts show the full year.
+      D.hourlyMonth = await fetch("data/hourly_month.csv")
+        .then(r => (r.ok ? r.text() : null)).then(t => (t ? parseCSV(t) : null)).catch(() => null);
       airports.forEach(a => { D.airports[a.airport_code] = a; });
       $("#status").hidden = true;
       setupControls();

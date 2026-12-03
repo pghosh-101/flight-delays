@@ -105,6 +105,22 @@ GROUP BY f.carrier, f.origin, d.weekday_name
 ORDER BY f.carrier, f.origin, wd;
 """
 
+# One row per origin airport x month x scheduled departure hour (all airlines).
+# Lets the Traveler view's "Fly early" section follow the month filter.
+HOURLY_MONTH_SQL = """
+SELECT
+    origin,
+    MONTH(flight_date)                                                              AS m,
+    sched_dep_hour                                                                  AS h,
+    COUNT(*)                                                                        AS flights,
+    SUM(cancelled)                                                                  AS cancelled,
+    SUM(CASE WHEN cancelled = 0 AND diverted = 0 THEN 1 ELSE 0 END)                 AS operated,
+    SUM(CASE WHEN cancelled = 0 AND diverted = 0 AND arr_del15 = 0 THEN 1 ELSE 0 END) AS on_time
+FROM dbo.fact_flights
+GROUP BY origin, MONTH(flight_date), sched_dep_hour
+ORDER BY origin, m, h;
+"""
+
 CARRIERS_SQL = "SELECT carrier_code, carrier_name FROM dbo.dim_carrier ORDER BY carrier_code;"
 AIRPORTS_SQL = "SELECT airport_code, airport_name, city_state, state FROM dbo.dim_airport ORDER BY airport_code;"
 META_SQL = "SELECT COUNT(*) AS flights, MIN(flight_date) AS first_date, MAX(flight_date) AS last_date FROM dbo.fact_flights;"
@@ -125,13 +141,14 @@ def main():
     monthly = pd.read_sql(MONTHLY_SQL, conn)
     hourly = pd.read_sql(HOURLY_SQL, conn)
     weekday = pd.read_sql(WEEKDAY_SQL, conn)
+    hourly_month = pd.read_sql(HOURLY_MONTH_SQL, conn)
     carriers = pd.read_sql(CARRIERS_SQL, conn)
     airports = pd.read_sql(AIRPORTS_SQL, conn)
     meta = pd.read_sql(META_SQL, conn).iloc[0]
 
     # Check: every summary must add back up to the total number of flights.
     total = int(meta["flights"])
-    for name, df in [("monthly", monthly), ("hourly", hourly), ("weekday", weekday)]:
+    for name, df in [("monthly", monthly), ("hourly", hourly), ("weekday", weekday), ("hourly_month", hourly_month)]:
         summed = int(df["flights"].sum())
         status = "OK" if summed == total else "MISMATCH"
         print(f"Check {name}: {summed:,} flights vs {total:,} in fact_flights -> {status}")
@@ -142,6 +159,7 @@ def main():
     write_csv(monthly, "monthly.csv")
     write_csv(hourly, "hourly.csv")
     write_csv(weekday, "weekday.csv")
+    write_csv(hourly_month, "hourly_month.csv")
 
     with open(os.path.join(OUT_DIR, "carriers.json"), "w", encoding="utf-8") as f:
         json.dump(dict(zip(carriers["carrier_code"], carriers["carrier_name"])), f, indent=0)
