@@ -159,3 +159,27 @@ td.num { font-family: "IBM Plex Mono", monospace; }
   th, td { padding: 6px 5px; font-size: 13px; }
   .report { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Airport search: custom dropdown that always opens the full list */
+.combo { position: relative; }
+.combo input { padding-right: 40px; }
+.combo-arrow {
+  position: absolute; right: 4px; top: 50%; transform: translateY(-50%);
+  width: 36px; height: 36px; border: 0; background: transparent; color: var(--mut);
+  font-size: 16px; cursor: pointer; border-radius: 6px;
+}
+.combo-arrow:hover { color: var(--ink); }
+.combo-list {
+  position: absolute; z-index: 20; left: 0; right: 0; top: calc(100% + 4px);
+  max-height: 300px; overflow-y: auto; margin: 0; padding: 4px; list-style: none;
+  background: var(--surf); border: 1px solid var(--line); border-radius: 10px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+}
+.combo-list li { padding: 8px 10px; border-radius: 6px; cursor: pointer; font-size: 14px; line-height: 1.35; }
+.combo-list li b { font-family: "IBM Plex Mono", monospace; margin-right: 6px; }
+.combo-list li span { color: var(--mut); font-size: 13px; }
+.combo-list li.active, .combo-list li:hover { background: var(--surf2); }
+.combo-list li.all { color: var(--good); font-weight: 600; }
+.combo-list li.none { color: var(--mut); cursor: default; }
+.combo-list li[aria-selected="true"] { background: color-mix(in srgb, var(--good) 14%, var(--surf)); }
+.combo-list li[aria-selected="true"]::after { content: " ✓"; color: var(--good); font-weight: 600; }

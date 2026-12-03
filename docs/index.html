@@ -7,7 +7,7 @@
 <meta name="description" content="Where US flight delays come from, and which airlines, airports and times are most reliable. Built on 7 million 2025 US domestic flights by the 14 airlines that report on-time data to the US DOT.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261203">
+<link rel="stylesheet" href="styles.css?v=20261203b">
 </head>
 <body data-view="ops">
 
@@ -40,7 +40,7 @@
       <label for="f-carrier">Airline</label>
       <select id="f-carrier"></select>
       <label for="f-airport">Origin airport</label>
-      <input id="f-airport" list="airport-list" placeholder="All airports" autocomplete="off">
+      <div class="combo"><input id="f-airport" placeholder="All airports" autocomplete="off" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="f-airport-list"><button type="button" class="combo-arrow" tabindex="-1" aria-label="Show airports">▾</button><ul class="combo-list" id="f-airport-list" role="listbox" hidden></ul></div>
       <button type="button" id="f-reset" class="reset">Clear filters</button>
     </div>
   </aside>
@@ -56,7 +56,7 @@
       <div class="pickers">
         <div>
           <label for="t-airport">Flying from</label>
-          <input id="t-airport" list="airport-list" placeholder="Type a city or airport code" autocomplete="off">
+          <div class="combo"><input id="t-airport" placeholder="Type a city or airport code" autocomplete="off" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="t-airport-list"><button type="button" class="combo-arrow" tabindex="-1" aria-label="Show airports">▾</button><ul class="combo-list" id="t-airport-list" role="listbox" hidden></ul></div>
         </div>
         <div>
           <label for="t-month">Month</label>
@@ -68,14 +68,12 @@
   <div id="trav-main" class="wrap"></div>
 </div>
 
-<datalist id="airport-list"></datalist>
-
 <footer class="foot">
   <p>Data: US DOT Bureau of Transportation Statistics, Reporting Carrier On-Time Performance, January–December 2025.
   Covers domestic flights by the 14 airlines required to report on-time data; international flights and smaller airlines are not included. On time means arriving less than 15 minutes late. Built with Python, SQL Server and Power BI.
   <a href="https://github.com/pghosh-101/flight-delays">How it was built</a></p>
 </footer>
 
-<script src="app.js?v=20261203"></script>
+<script src="app.js?v=20261203b"></script>
 </body>
 </html>

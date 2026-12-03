@@ -551,31 +551,73 @@
     return D.airports[code] ? code : "";
   }
 
-  // Airport search box. A datalist only suggests options matching the current text,
-  // so once an airport is chosen the list would show just that one. On focus the box
-  // empties (the current choice stays visible as placeholder) so the full list shows;
-  // leaving without picking restores it, and deleting the text clears the filter.
-  function airportPicker(input, apply) {
-    const defaultPh = input.placeholder;
-    let saved = "", typed = false;
-    input.addEventListener("focus", () => {
-      saved = input.value; typed = false;
-      if (saved) { input.placeholder = saved; input.value = ""; }
+  // Airport search: a custom dropdown. Clicking the box or the arrow always opens
+  // the full list; typing filters it; arrow keys + Enter pick; Escape closes.
+  // Leaving the box without picking keeps the current airport.
+  let AIRPORT_OPTS = [];
+  const airportLabel = code => {
+    const a = D.airports[code];
+    return a ? `${code} · ${a.city_state} · ${a.airport_name}` : "";
+  };
+
+  function airportCombo(input, getCode, apply) {
+    const box = input.parentElement, list = box.querySelector(".combo-list"), arrow = box.querySelector(".combo-arrow");
+    let items = [], active = -1, filtering = false;
+
+    function open(showAll) {
+      const q = showAll ? "" : input.value.trim().toLowerCase();
+      const matches = q ? AIRPORT_OPTS.filter(o => o.search.includes(q)) : AIRPORT_OPTS;
+      items = (getCode() ? [{ code: "", all: true }] : []).concat(matches);
+      list.innerHTML = items.length ? items.map((o, i) => o.all
+        ? `<li role="option" class="all" data-i="${i}">All airports</li>`
+        : `<li role="option" data-i="${i}"${o.code === getCode() ? ' aria-selected="true"' : ""}><b>${esc(o.code)}</b>${esc(o.city)} <span>${esc(o.name)}</span></li>`).join("")
+        : `<li class="none">No airports match</li>`;
+      active = -1; list.hidden = false; input.setAttribute("aria-expanded", "true");
+      const cur = list.querySelector('[aria-selected="true"]');
+      if (cur && showAll) cur.scrollIntoView({ block: "nearest" });
+    }
+    function close() { list.hidden = true; input.setAttribute("aria-expanded", "false"); filtering = false; }
+    function pick(i) {
+      const o = items[i]; if (!o) return;
+      input.value = o.all ? "" : airportLabel(o.code);
+      close(); apply(o.code);
+    }
+    function highlight(n) {
+      const lis = list.querySelectorAll("li[data-i]");
+      if (!lis.length) return;
+      active = (n + lis.length) % lis.length;
+      lis.forEach((li, i) => li.classList.toggle("active", i === active));
+      lis[active].scrollIntoView({ block: "nearest" });
+    }
+
+    // Select the current text (after the browser places the caret) so typing replaces it
+    const selectAll = () => setTimeout(() => input.select(), 0);
+    input.addEventListener("focus", () => { selectAll(); open(true); });
+    input.addEventListener("click", () => { if (list.hidden) { selectAll(); open(true); } });
+    input.addEventListener("input", () => { filtering = true; open(false); });
+    input.addEventListener("keydown", e => {
+      if (e.key === "ArrowDown") { e.preventDefault(); if (list.hidden) open(true); highlight(active + 1); }
+      else if (e.key === "ArrowUp") { e.preventDefault(); highlight(active - 1); }
+      else if (e.key === "Enter") {
+        e.preventDefault();
+        const i = active >= 0 ? active : (filtering ? (items[0] && items[0].all ? 1 : 0) : -1);
+        if (items[i]) pick(i); else { input.value = airportLabel(getCode()); close(); }
+      }
+      else if (e.key === "Escape") { input.value = airportLabel(getCode()); close(); input.blur(); }
     });
-    input.addEventListener("input", () => { typed = true; });
-    input.addEventListener("change", () => {
-      if (!input.value) return;                    // handled on blur
-      const code = airportFromInput(input.value);
-      if (!code) { input.value = saved; return; }  // not a known airport: keep the old choice
-      saved = input.value; typed = false;
-      apply(code);
+    // mousedown (not click) so the choice lands before the box loses focus
+    list.addEventListener("mousedown", e => {
+      const li = e.target.closest("li[data-i]"); if (!li) return;
+      e.preventDefault(); pick(+li.dataset.i);
+    });
+    arrow.addEventListener("mousedown", e => {
+      e.preventDefault();
+      if (list.hidden) { input.focus(); selectAll(); open(true); } else close();
     });
     input.addEventListener("blur", () => {
-      if (!input.value) {
-        if (typed && saved) { saved = ""; apply(""); }  // user deleted it: back to all airports
-        else input.value = saved;                       // just looked: keep the choice
-      }
-      input.placeholder = defaultPh;
+      if (!input.value.trim() && getCode()) { close(); apply(""); return; }  // text deleted: all airports
+      input.value = airportLabel(getCode());                               // otherwise keep the current choice
+      close();
     });
   }
 
@@ -586,23 +628,24 @@
     const codes = [...new Set(D.monthly.map(r => r.carrier))].sort((a, b) => carrierName(a).localeCompare(carrierName(b)));
     $("#f-carrier").innerHTML = `<option value="">All airlines</option>` + codes.map(c => `<option value="${esc(c)}">${esc(carrierName(c))}</option>`).join("");
     const used = new Set(D.monthly.map(r => r.origin));
-    $("#airport-list").innerHTML = Object.values(D.airports)
+    AIRPORT_OPTS = Object.values(D.airports)
       .filter(a => used.has(a.airport_code))
       .sort((a, b) => a.city_state.localeCompare(b.city_state))
-      .map(a => `<option value="${esc(a.airport_code + " · " + a.city_state + " · " + a.airport_name)}"></option>`).join("");
+      .map(a => ({ code: a.airport_code, city: a.city_state, name: a.airport_name,
+                   search: (a.airport_code + " " + a.city_state + " " + a.airport_name).toLowerCase() }));
 
     document.querySelectorAll(".toggle button").forEach(b => b.addEventListener("click", () => { state.view = b.dataset.view; toHash(); render(); window.scrollTo(0, 0); }));
     document.querySelectorAll(".nav button").forEach(b => b.addEventListener("click", () => { state.page = b.dataset.page; toHash(); renderOps(); }));
     $("#f-month").addEventListener("change", e => { state.ops.month = +e.target.value; renderOps(); });
     $("#f-carrier").addEventListener("change", e => { state.ops.carrier = e.target.value; renderOps(); });
-    airportPicker($("#f-airport"), code => { state.ops.airport = code; renderOps(); });
+    airportCombo($("#f-airport"), () => state.ops.airport, code => { state.ops.airport = code; renderOps(); });
     $("#f-reset").addEventListener("click", () => {
       state.ops = { month: 0, carrier: "", airport: "" };
       $("#f-month").value = "0"; $("#f-carrier").value = ""; $("#f-airport").value = "";
       renderOps();
     });
     $("#t-month").addEventListener("change", e => { state.trav.month = +e.target.value; renderTraveler(); });
-    airportPicker($("#t-airport"), code => { state.trav.airport = code; renderTraveler(); });
+    airportCombo($("#t-airport"), () => state.trav.airport, code => { state.trav.airport = code; renderTraveler(); });
     window.addEventListener("hashchange", () => { fromHash(); render(); });
   }
 
