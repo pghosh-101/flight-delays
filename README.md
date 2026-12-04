@@ -14,6 +14,7 @@ An end-to-end analytics project on **7 million US domestic flights from 2025**: 
 | **Delays build through the day** | 90% of 6am departures arrived on time, falling to 68% by 6pm. An evening flight is about **3× as likely to be late** as a 6am flight. |
 | **The knock-on effect is the #1 cause** | Late-arriving aircraft caused 39% of delay minutes, and airline operations another 33%. About **72% of delay minutes are largely within airlines' control**. Extreme weather caused only 6%. |
 | **Two seasons, two problems** | Winter storms drive **cancellations** (January: 3.0%). Summer thunderstorms and crowds drive **delays** (July: 71% on time). September was the most reliable month (83%). |
+| **Summer evenings are the worst slot** | The two effects compound: in July, on-time performance fell from **92% at 5am to 54% at 7pm**, a 38-point drop compared with 24 points across the full year. |
 | **Only ~10 points separate best from worst** | Hawaiian led on-time performance (82.7%) and Frontier trailed (72.1%). PSA Airlines had the highest cancellation rate all year (4.6%, about 3× average). |
 | **Tuesday beats Sunday** | Tuesday was the most reliable day (81.6% on time), Sunday the least (73.6%). |
 
