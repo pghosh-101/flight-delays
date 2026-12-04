@@ -166,11 +166,11 @@
   // Columns for on-time % by hour. min..1 scale; highlights best and worst.
   function hourChart(el, items) {
     mount(el, (W, H) => {
-      const L = 40, R = 8, T = 22, B = 22;
+      const L = 56, R = 8, T = 22, B = 42;
       const vals = items.map(d => d.v).filter(ok);
       const lo = Math.max(0, Math.floor((Math.min(...vals) - 0.08) * 10) / 10);
       const y = v => T + (H - T - B) - (v - lo) / (1 - lo) * (H - T - B);
-      const n = items.length, cw = (W - L - R) / n, bw = Math.max(3, cw * 0.7);
+      const n = items.length, cw = (W - L - R) / n, bw = Math.min(56, Math.max(3, cw * 0.7));
       const best = items.reduce((a, d) => (d.v > a.v ? d : a), items[0]);
       const worst = items.reduce((a, d) => (d.v < a.v ? d : a), items[0]);
       let s = "";
@@ -178,14 +178,19 @@
         s += `<line x1="${L}" x2="${W - R}" y1="${y(g)}" y2="${y(g)}" stroke="var(--line)"/>`;
         s += `<text x="${L - 6}" y="${y(g) + 4}" text-anchor="end">${Math.round(g * 100)}%</text>`;
       });
+      // Axis titles
+      const midY = (T + H - B) / 2;
+      s += `<text x="12" y="${midY}" text-anchor="middle" transform="rotate(-90 12 ${midY})">On time</text>`;
+      s += `<text x="${(L + W - R) / 2}" y="${H - 4}" text-anchor="middle">Scheduled departure time</text>`;
       const step = cw < 26 ? 3 : cw < 40 ? 2 : 1;
       items.forEach((d, i) => {
         const cx = L + (i + 0.5) * cw;
-        const col = d === best ? "var(--good)" : d === worst ? "var(--warn)" : "var(--good)";
-        const op = d === best || d === worst ? 1 : 0.45;
-        s += `<rect x="${cx - bw / 2}" y="${y(d.v)}" width="${bw}" height="${Math.max(1, y(lo) - y(d.v))}" rx="2" fill="${col}" opacity="${op}"><title>${hourLabel(d.h)}: ${pct(d.v)} on time</title></rect>`;
-        if (d === best || d === worst) s += `<text class="lbl" x="${cx}" y="${y(d.v) - 6}" text-anchor="middle">${pct(d.v, 0)}</text>`;
-        if (i % step === 0) s += `<text x="${cx}" y="${H - 4}" text-anchor="middle">${hourLabel(d.h)}</text>`;
+        const isBest = d === best, isWorst = d === worst && n > 1;
+        const col = isWorst ? "var(--warn)" : "var(--good)";
+        const op = isBest || isWorst ? 1 : 0.45;
+        s += `<rect x="${cx - bw / 2}" y="${y(d.v)}" width="${bw}" height="${Math.max(1, y(lo) - y(d.v))}" rx="2" fill="${col}" opacity="${op}"><title>${hourLabel(d.h)}: ${pct(d.v)} on time (${int(d.n)} flights)</title></rect>`;
+        if (isBest || isWorst) s += `<text class="lbl" x="${cx}" y="${y(d.v) - 6}" text-anchor="middle">${pct(d.v, 0)}</text>`;
+        if (i % step === 0) s += `<text x="${cx}" y="${H - B + 18}" text-anchor="middle">${hourLabel(d.h)}</text>`;
       });
       el.innerHTML = `<svg role="img" aria-label="On-time percentage by scheduled departure hour">${s}</svg>`;
     });
@@ -498,7 +503,24 @@
 
     // Time of day
     const hours = byHour({ airport: f.airport, month: f.month });
-    const early = hourNear(hours, [6, 5, 7]), eve = hourNear(hours, [18, 17, 19]);
+    const early = hourNear(hours, [6, 5, 7]);
+    // Best and worst departure hour for this airport and month (not always 6am)
+    const bestH = hours.length ? hours.reduce((a, d) => (d.v > a.v ? d : a), hours[0]) : null;
+    const worstH = hours.length > 1 ? hours.reduce((a, d) => (d.v < a.v ? d : a), hours[0]) : null;
+    const hourN = hours.reduce((a, d) => a + d.n, 0);
+    const flyHead = bestH ? `Fly at ${hourLabel(bestH.h)}` : "Best time to fly";
+    let flyText;
+    if (!bestH) flyText = "Not enough flights in this selection to compare times of day.";
+    else {
+      flyText = `${pct(bestH.v, 0)} of ${hourLabel(bestH.h)} flights${f.airport ? " from " + f.airport : ""} arrived on time, the most reliable departure time.`;
+      if (worstH && worstH !== bestH) flyText += ` ${hourLabel(worstH.h)} was the least reliable, at ${pct(worstH.v, 0)}.`;
+      if (worstH && bestH.h <= 9 && worstH.h >= 14) flyText += " Delays build up through the day, so earlier flights are the safer bet.";
+      else if (early && bestH.h >= 12 && early.v < bestH.v) flyText += " Unlike most airports, later flights here did better than early ones.";
+    }
+    const bigH = bestH;
+    const flyNotes = [];
+    if (f.airport && hours.length && hours.length <= 4) flyNotes.push(`${f.airport} only has scheduled departures at ${hours.length} time${hours.length > 1 ? "s" : ""} of day${hours.monthApplied ? " in " + MONTHS[f.month - 1] : ""}, so the chart shows just those.`);
+    if (hours.length && hourN < 500) flyNotes.push(`Based on about ${int(hourN)} flights, so small differences may be chance.`);
     const hourScope = (hours.monthApplied ? MONTHS[f.month - 1] + " 2025" : "All of 2025")
       + (f.airport ? ", flights departing " + f.airport : ", all US airports")
       + (f.month && !hours.monthApplied ? ". Month-by-hour data isn't available yet, so this shows the full year." : ".");
@@ -521,11 +543,10 @@
         <div class="card">${airlineBars}</div>
       </section>
       <section class="tsec">
-        <div><h2>Fly early</h2>
-          <p>${early && eve ? `${pct(early.v, 0)} of ${hourLabel(early.h)} flights arrive on time, compared with ${pct(eve.v, 0)} at ${hourLabel(eve.h)}.` : "Earlier flights are usually more reliable."}
-          Delays build up through the day, so the first flights out are the safest bet.</p>
-          ${early ? `<div class="big">${pct(early.v, 0)}</div><p>on time at ${hourLabel(early.h)}</p>` : ""}
-          <p style="font-size:13px">${esc(hourScope)}</p></div>
+        <div><h2>${esc(flyHead)}</h2>
+          <p>${esc(flyText)}</p>
+          ${bigH ? `<div class="big">${pct(bigH.v, 0)}</div><p>on time at ${hourLabel(bigH.h)}</p>` : ""}
+          <p style="font-size:13px">${esc(hourScope)}${flyNotes.length ? " " + esc(flyNotes.join(" ")) : ""}</p></div>
         <div class="card"><div class="fig short" id="t-hour"></div></div>
       </section>
       <section class="tsec">
@@ -536,13 +557,13 @@
       <section class="tsec">
         <div><h2>Tips for an on-time trip</h2></div>
         <ol class="tips">
-          <li><b>Book the first flight of the day</b> when it matters, especially for connections.</li>
+          <li>${bestH ? `<b>Book a ${hourLabel(bestH.h)} departure</b> when it matters, especially for connections: it was the most reliable time${f.airport ? " from " + esc(f.airport) : ""}.` : "<b>Book the first flight of the day</b> when it matters, especially for connections."}</li>
           ${airlines[0] ? `<li><b>Choose ${esc(airlines[0].label)}</b> from ${esc(where)} if you can: ${pct(airlines[0].onTime, 0)} of its flights arrived on time.</li>` : ""}
           ${bestM.label ? `<li><b>Travel in ${esc(bestM.label)}</b> if your dates are flexible, and leave extra time in ${esc(worstM.label)}.</li>` : ""}
           <li><b>In winter, watch for storms.</b> Bad weather is the main reason flights get cancelled outright.</li>
         </ol>
       </section>`;
-    if (hours.length) hourChart($("#t-hour"), hours);
+    if (hours.length) hourChart($("#t-hour"), hours); else $("#t-hour").closest(".card").hidden = true;
   }
 
   /* ---------- View switching and routing ---------- */
