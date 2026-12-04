@@ -606,7 +606,10 @@
 
     function open(showAll) {
       const q = showAll ? "" : input.value.trim().toLowerCase();
-      const matches = q ? AIRPORT_OPTS.filter(o => o.search.includes(q)) : AIRPORT_OPTS;
+      // Rank: exact code, then code prefix, then city prefix, then anywhere in the name
+      const rank = o => (o.code.toLowerCase() === q ? 0 : o.code.toLowerCase().startsWith(q) ? 1
+        : o.city.toLowerCase().startsWith(q) ? 2 : 3);
+      const matches = q ? AIRPORT_OPTS.filter(o => o.search.includes(q)).sort((a, b) => rank(a) - rank(b)) : AIRPORT_OPTS;
       items = (getCode() ? [{ code: "", all: true }] : []).concat(matches);
       list.innerHTML = items.length ? items.map((o, i) => o.all
         ? `<li role="option" class="all" data-i="${i}">All airports</li>`
