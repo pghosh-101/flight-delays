@@ -330,28 +330,28 @@
         const s = wg.get(i + 1) || {};
         return { label, v: s.operated ? s.on_time / s.operated : NaN };
       });
-      const at = h => (hours.find(d => d.h === h) || {}).v;
-      const early = ok(at(6)) ? at(6) : (hours[0] || {}).v;
-      const eve = ok(at(18)) ? at(18) : NaN;
-      const ratio = ok(early) && ok(eve) && early < 1 ? (1 - eve) / (1 - early) : NaN;
+      // Most and least reliable departure hour for the current filters
+      const bestH = hours.length ? hours.reduce((a, d) => (d.v > a.v ? d : a), hours[0]) : null;
+      const worstH = hours.length > 1 ? hours.reduce((a, d) => (d.v < a.v ? d : a), hours[0]) : null;
+      const buildsUp = !!(bestH && worstH && bestH.h <= 9 && worstH.h >= 14);   // the usual knock-on pattern
       const bestDay = days.reduce((a, d) => (d.v > a.v ? d : a), days[0]);
       const worstDay = days.reduce((a, d) => (d.v < a.v ? d : a), days[0]);
-      const head = ok(ratio) && ratio >= 1.3
-        ? `An evening flight is ${ratio.toFixed(1)}× as likely to be late as a 6am flight`
+      const head = bestH && worstH && worstH !== bestH
+        ? `On-time falls from ${pct(bestH.v, 0)} at ${hourLabel(bestH.h)} to ${pct(worstH.v, 0)} at ${hourLabel(worstH.h)}`
         : "How on-time performance changes through the day";
       return {
         html: `
         <h1>${esc(head)}</h1>
         <p class="scope">${esc(scopeText(hours.monthApplied ? f : { ...f, month: 0 }))}${f.month && !hours.monthApplied ? (f.carrier ? " · the month filter can't be combined with an airline on this page" : " · month filter not available yet") : ""}</p>
         <div class="kpis">
-          <div class="kpi"><b style="color:var(--good)">${pct(early, 0)}</b><span>On time, 6am departures</span></div>
-          <div class="kpi"><b style="color:var(--warn)">${pct(eve, 0)}</b><span>On time, 6pm departures</span></div>
+          <div class="kpi"><b style="color:var(--good)">${bestH ? hourLabel(bestH.h) : "–"}</b><span>Most reliable hour (${bestH ? pct(bestH.v, 0) : "–"} on time)</span></div>
+          <div class="kpi"><b style="color:var(--warn)">${worstH ? hourLabel(worstH.h) : "–"}</b><span>Least reliable hour (${worstH ? pct(worstH.v, 0) : "–"} on time)</span></div>
           <div class="kpi"><b>${esc(bestDay.label.slice(0, 3))}</b><span>Most reliable weekday (${pct(bestDay.v, 0)})</span></div>
           <div class="kpi"><b>${esc(worstDay.label.slice(0, 3))}</b><span>Least reliable weekday (${pct(worstDay.v, 0)})</span></div>
         </div>
         <div class="panel">
           <h2>On-time % by scheduled departure hour</h2>
-          <p class="note">Hours with very few flights are left out. Delays build as planes carry earlier delays into later flights.</p>
+          <p class="note">Hours with very few flights are left out.${buildsUp ? " Delays build as planes carry earlier delays into later flights." : ""}</p>
           <div class="fig" id="c-hour"></div>
         </div>
         <div class="panel">
@@ -359,7 +359,11 @@
           ${f.month ? '<p class="note">Covers the full year; the weekday chart isn\'t split by month.</p>' : ""}
           ${barList(days.map(d => ({ ...d, cls: d === worstDay ? "warn" : d === bestDay ? "" : "mut" })), { max: 1, base: 0.5 })}
         </div>
-        <div class="target"><b>Where to target:</b> evening flights inherit the day's delays. Protect the first wave of the morning and add buffer to afternoon and evening rotations.</div>`,
+        <div class="target"><b>Where to target:</b> ${buildsUp
+          ? `later flights inherit the day's delays, bottoming out at ${hourLabel(worstH.h)}. Protect the first wave of the morning and add buffer to afternoon and evening rotations.`
+          : worstH
+            ? `${hourLabel(worstH.h)} departures are the weakest here (${pct(worstH.v, 0)} on time). Look at what is scheduled around that time: tight turns, connection banks or local weather patterns.`
+            : "not enough flights in this selection to compare departure times."}</div>`,
         after() { if (hours.length) hourChart($("#c-hour"), hours); }
       };
     },
