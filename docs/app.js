@@ -576,8 +576,21 @@
     $("#ops").hidden = state.view !== "ops";
     $("#traveler").hidden = state.view !== "traveler";
     document.querySelectorAll(".toggle button").forEach(b => b.setAttribute("aria-selected", b.dataset.view === state.view ? "true" : "false"));
+    movePill();
     if (state.view === "ops") renderOps(); else renderTraveler();
   }
+
+  // Slide the toggle's pill under the selected button
+  function movePill() {
+    const btn = document.querySelector('.toggle button[aria-selected="true"]');
+    if (!btn) return;
+    const t = btn.parentElement;
+    t.style.setProperty("--pill-x", btn.offsetLeft + "px");
+    t.style.setProperty("--pill-w", btn.offsetWidth + "px");
+    if (!t.classList.contains("ready")) requestAnimationFrame(() => requestAnimationFrame(() => t.classList.add("ready")));
+  }
+  window.addEventListener("resize", movePill);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(movePill);
 
   function fromHash() {
     const h = location.hash.replace("#", "");

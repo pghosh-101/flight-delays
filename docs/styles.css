@@ -30,12 +30,29 @@ button, select, input { font: inherit; color: inherit; }
 }
 .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; }
 .logo { width: 22px; height: 22px; border-radius: 6px; background: linear-gradient(135deg, var(--good), var(--warn)); }
-.toggle { display: flex; border: 1px solid var(--line); border-radius: 999px; padding: 3px; background: var(--surf); }
-.toggle button {
-  border: 0; background: transparent; padding: 6px 14px; border-radius: 999px; cursor: pointer;
-  color: var(--mut); font-weight: 600; min-height: 36px;
+.toggle {
+  position: relative; display: flex; border: 1px solid var(--line); border-radius: 999px; padding: 3px; background: var(--surf);
+  transition: background-color .35s ease, border-color .35s ease;
 }
-.toggle button[aria-selected="true"] { background: var(--good); color: var(--bg); }
+/* Sliding pill behind the selected button; position and width are set from app.js */
+.toggle::before {
+  content: ""; position: absolute; top: 3px; bottom: 3px; left: 0;
+  width: var(--pill-w, 0); transform: translateX(var(--pill-x, 0));
+  background: var(--good); border-radius: 999px; z-index: 0;
+  transition: transform .35s cubic-bezier(.4, 0, .2, 1), width .35s cubic-bezier(.4, 0, .2, 1), background-color .35s ease;
+}
+.toggle:not(.ready)::before { transition: none; }   /* no slide on first load */
+.toggle button {
+  position: relative; z-index: 1;
+  border: 0; background: transparent; padding: 6px 14px; border-radius: 999px; cursor: pointer;
+  color: var(--mut); font-weight: 600; min-height: 36px; transition: color .3s ease;
+}
+.toggle button[aria-selected="true"] { color: var(--bg); }
+/* Colours fade between the two themes instead of switching instantly */
+body, .top { transition: background-color .35s ease, color .35s ease; }
+@media (prefers-reduced-motion: reduce) {
+  .toggle::before, .toggle, .toggle button, body, .top { transition: none; }
+}
 .status { padding: 48px max(4vw, 16px); color: var(--mut); }
 .status.err { color: var(--bad); }
 
